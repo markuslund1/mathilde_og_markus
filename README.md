@@ -4,7 +4,7 @@ Bryllupsnettside: én statisk side (HTML/CSS/JS), ingen database og ingen bygges
 
 - `index.html` – alt innholdet
 - `styles.css` – farger, skrifter og mobilvisning
-- `script.js` – nedtelling og værmelding fra Yr
+- `script.js` – nedtelling, meny, animasjoner og værmelding fra Yr
 - `bilder/` – legg egne bilder her (se `bilder/LES-MEG.md`)
 
 ## Fylle inn plassholdere
