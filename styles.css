@@ -253,7 +253,7 @@ body { overflow-x: clip; }
 .js [data-reveal="photo"].is-in img { transform: scale(1.06) translateY(var(--parallax, 0px)); transition: transform 2.2s var(--ease); }
 .js [data-reveal="photo"].is-settled img { transition: none; }
 .js [data-reveal="lines"] { opacity: 1; }
-.js [data-reveal="lines"] .line { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.js [data-reveal="lines"] .line { display: block; overflow: hidden; padding: .15em 0; margin: -.15em 0; }
 .js [data-reveal="lines"] .line > span { display: inline-block; transform: translateY(110%); transition: transform 1.2s var(--ease); transition-delay: var(--d, 0s); }
 .js [data-reveal="lines"].is-in .line > span { transform: none; }
 .js [data-reveal].is-in { opacity: 1; transform: none; filter: none; clip-path: inset(0 0 0 0); }
