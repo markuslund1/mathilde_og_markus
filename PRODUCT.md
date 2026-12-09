@@ -25,12 +25,12 @@ Personlig invitasjon fra Mathilde og Markus, ikke en mal fra en bryllupstjeneste
 ## Capabilities and Constraints
 - Statisk HTML/CSS/JS uten byggesteg, publisert på Vercel fra `main`.
 - Norsk bokmål (`lang="nb"`).
-- Nedtelling til vielsen; mobilmeny; innebygde Google-kart og veibeskrivelseslenker.
+- Nedtelling til vielsen (med sekunder); værmelding fra Yr som en liten linje ved hvert sted (dagens vær til varselet for 19. juni finnes); burgermeny i et fast toppfelt som alltid er synlig; scroll-animasjoner som kjøres én gang og som respekterer «redusert bevegelse»; innebygde Google-kart og veibeskrivelseslenker.
 - Ennå ikke utfylt: adresser for begge steder, kontonummer, lenker til ønskelistene (plassholdere i `[ ]` og `href="#"`).
 
 ## Evidence on Hand
 - Ekte navn, datoer, steder og telefonnumre står i `index.html`.
-- Bilder mangler ennå; `bilder/LES-MEG.md` beskriver fire plasser (hero, par, Flosta kirke, Høvåg bedehus). Ikke dikt opp bilder, adresser eller kontonummer.
+- Siden bruker `bilder/hero.jpg`; se `bilder/LES-MEG.md`. Ikke dikt opp bilder, adresser eller kontonummer.
 
 ## Product Principles
 1. Det praktiske først: tid, sted og hvordan man svarer skal kunne finnes på sekunder på en mobil.

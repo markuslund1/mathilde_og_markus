@@ -3,210 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className += ' js';</script>
 <title>Mathilde &amp; Markus · 19. juni 2027</title>
 <meta name="description" content="Mathilde og Markus gifter seg lørdag 19. juni 2027. Program, sted, gaveønsker og svar.">
-<meta name="theme-color" content="#FBF9F6">
+<meta name="theme-color" content="#C1C9B2">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nb_NO">
 <meta property="og:title" content="Mathilde &amp; Markus · 19. juni 2027">
 <meta property="og:description" content="Vi gifter oss lørdag 19. juni 2027. Program, sted, gaveønsker og svar.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath d='M8 13S1 8.6 1 4.3A3.3 3.3 0 0 1 8 2.8a3.3 3.3 0 0 1 7 1.5C15 8.6 8 13 8 13z' fill='none' stroke='%237D6E62' stroke-width='1.2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath d='M8 13S1 8.6 1 4.3A3.3 3.3 0 0 1 8 2.8a3.3 3.3 0 0 1 7 1.5C15 8.6 8 13 8 13z' fill='none' stroke='%23876A5A' stroke-width='1.2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header class="nav">
-  <div class="nav__inner">
-    <a href="#velkommen" class="nav__logo script">M ♡ M</a>
-    <button class="nav__toggle" type="button" aria-label="Åpne meny" aria-expanded="false" aria-controls="meny">
-      <span></span><span></span><span></span>
-    </button>
-    <nav id="meny" class="nav__links" aria-label="Hovedmeny">
-      <a href="#invitasjon">Invitasjon</a>
-      <a href="#program">Program</a>
-      <a href="#sted">Sted</a>
-      <a href="#vaer">Været</a>
-      <a href="#gaver">Gaveønsker</a>
-      <a href="#svar">Svar</a>
-    </nav>
-  </div>
-</header>
+<!-- Fast toppfelt med burgermeny, alltid synlig -->
+<div class="topbar" id="topbar">
+  <a class="topbar__logo" href="#velkommen">M <em>&amp;</em> M</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="meny" aria-label="Åpne meny"><span></span><span></span><span></span></button>
+  <nav class="topbar__menu" id="meny" aria-label="Meny">
+    <a href="#velkommen">Velkommen</a>
+    <a href="#program">Program</a>
+    <a href="#steder">Steder</a>
+    <a href="#gaver">Gaver</a>
+    <a href="#svar">Svar</a>
+  </nav>
+</div>
 
 <main>
 
 <!-- 1 Velkommen -->
-<section id="velkommen" class="hero">
-  <div class="hero__text">
-    <p class="hero__kicker">Vi gifter oss!</p>
-    <h1 class="hero__names">Mathilde<br><span class="amp">&amp;</span><br>Markus</h1>
-    <div class="heart-divider" aria-hidden="true"><span></span><svg viewBox="0 0 16 14"><path d="M8 13S1 8.6 1 4.3A3.3 3.3 0 0 1 8 2.8a3.3 3.3 0 0 1 7 1.5C15 8.6 8 13 8 13z"/></svg><span></span></div>
-    <p class="hero__date">Lørdag 19. juni 2027</p>
-    <div class="countdown" role="group" aria-label="Nedtelling til vielsen">
-      <div><span id="cd-days">–</span><small>dager</small></div>
-      <div><span id="cd-hours">–</span><small>timer</small></div>
-      <div><span id="cd-minutes">–</span><small>min</small></div>
+<header class="hero" id="velkommen">
+  <div class="hero__photo" data-reveal="photo">
+    <img src="bilder/hero.jpg" alt="Mathilde og Markus på en steintrapp omgitt av rødt villvin" width="1200" height="1500" fetchpriority="high" onerror="this.remove()">
+  </div>
+  <div class="hero__panel">
+    <div>
+      <h1 class="hero__names" data-reveal="lines"><span class="line"><span style="--d:.15s">Mathilde <em>&amp;</em></span></span><span class="line"><span style="--d:.3s">Markus</span></span></h1>
+      <p class="hero__date" data-reveal="up" style="--d:.55s">19 · 06 · 2027</p>
+    </div>
+    <p class="hero__intro" data-reveal="up" style="--d:.7s">Vi ønsker å invitere deg og dere til bryllupet vårt. Vielse i Flosta kirke, fest i Høvåg bedehus. Vi gleder oss til å dele dagen med familie og venner!</p>
+  </div>
+</header>
+
+<!-- 2 Nedtelling -->
+<section class="band band--toffee countdown" aria-label="Nedtelling til vielsen">
+  <div class="wrap countdown__inner">
+    <p class="countdown__label" id="cd-label" data-reveal="left">Til vi står i kirken</p>
+    <div class="countdown__units" role="timer" aria-live="off">
+      <div data-reveal="up" style="--d:0.00s"><span class="num" id="cd-days">–</span><small>dager</small></div>
+      <div data-reveal="up" style="--d:0.10s"><span class="num" id="cd-hours">–</span><small>timer</small></div>
+      <div data-reveal="up" style="--d:0.20s"><span class="num" id="cd-minutes">–</span><small>min</small></div>
+      <div data-reveal="up" style="--d:.3s"><span class="num countdown__sec" id="cd-seconds">–</span><small>sek</small></div>
     </div>
   </div>
-  <div class="photo photo--hero">
-    <span aria-hidden="true">Bilde: hero</span>
-    <img src="bilder/hero.jpg" alt="Mathilde og Markus" width="1200" height="1500" fetchpriority="high" onerror="this.remove()">
-  </div>
 </section>
 
-<!-- 2 Invitasjon -->
-<section id="invitasjon" class="section section--center invitation">
-  <div class="photo photo--circle">
-    <span aria-hidden="true">Bilde: par i sirkel</span>
-    <img src="bilder/par.jpg" alt="Mathilde og Markus" width="700" height="700" loading="lazy" decoding="async" onerror="this.remove()">
-  </div>
-  <h2>Invitasjon</h2>
-  <p class="lead">Vi ønsker å invitere deg/dere til vårt bryllup lørdag 19.&nbsp;juni 2027. Vi gleder oss til å dele denne dagen med familie og venner!</p>
-  <p class="script signature">Mathilde ♡ Markus</p>
-</section>
-
-<!-- 3 Program -->
-<section id="program" class="band">
-  <div class="section section--center">
-    <h2>Programmet for dagen</h2>
-    <ol class="timeline">
-      <li>
-        <span class="timeline__time">13.00</span>
-        <span class="timeline__dot"></span>
-        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4v9M28.5 7.5h7M22 26l10-13 10 13M24 26v32h16V26M12 58V36l12-8M52 58V36l-12-8M12 36h12M40 36h12M29 58v-8a3 3 0 0 1 6 0v8M6 58h52M31 34h2v4h-2z"/></svg>
-        <span class="timeline__text"><strong>Vielse</strong> i Flosta kirke</span>
+<!-- 3 Program: loddrett tidslinje som i invitasjonen -->
+<section id="program" class="band band--bone">
+  <div class="wrap">
+    <h2 class="center" data-reveal="blur">Lørdag 19. juni</h2>
+    <ol class="timeline" id="timeline">
+      <li class="tl">
+        <div class="tl__icon" data-reveal="left"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4v9M28.5 7.5h7M22 26l10-13 10 13M24 26v32h16V26M12 58V36l12-8M52 58V36l-12-8M12 36h12M40 36h12M29 58v-8a3 3 0 0 1 6 0v8M6 58h52M31 34h2v4h-2z"/></svg></div>
+        <span class="tl__dot" aria-hidden="true"></span>
+        <div class="tl__text" data-reveal="right"><span class="tl__time num">13.00</span><strong>Vielse</strong><span>Flosta kirke</span></div>
       </li>
-      <li>
-        <span class="timeline__time timeline__time--soft">ca. 1 time</span>
-        <span class="timeline__dot"></span>
-        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 38h44v-6l-7-2-6-8H23l-6 8-7 2zM24 22v8M36 22v8"/><circle cx="20" cy="40" r="4"/><circle cx="44" cy="40" r="4"/><path d="M4 54c14-8 28 6 56-4" stroke-dasharray="2 3.5"/></svg>
-        <span class="timeline__text">Kjøretur fra kirken til lokalet</span>
+      <li class="tl tl--flip">
+        <div class="tl__icon" data-reveal="right"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 38h44v-6l-7-2-6-8H23l-6 8-7 2zM24 22v8M36 22v8"/><circle cx="20" cy="40" r="4"/><circle cx="44" cy="40" r="4"/><path d="M4 54c14-8 28 6 56-4" stroke-dasharray="2 3.5"/></svg></div>
+        <span class="tl__dot" aria-hidden="true"></span>
+        <div class="tl__text" data-reveal="left"><span class="tl__time tl__time--soft">ca. 1 time</span><strong>Kjøretur</strong><span>fra kirken til lokalet</span></div>
       </li>
-      <li>
-        <span class="timeline__time">16.30</span>
-        <span class="timeline__dot"></span>
-        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-14 24 34)"><path d="M19 14h10l-1 14a4 4 0 0 1-8 0zM24 32v20M19 52h10M20 20h8"/></g><g transform="rotate(14 40 34)"><path d="M35 14h10l-1 14a4 4 0 0 1-8 0zM40 32v20M35 52h10M36 20h8"/></g><path d="M32 4v5M26 6l2 4M38 6l-2 4"/></svg>
-        <span class="timeline__text"><strong>Velkomstdrink</strong></span>
+      <li class="tl">
+        <div class="tl__icon" data-reveal="left"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-14 24 34)"><path d="M19 14h10l-1 14a4 4 0 0 1-8 0zM24 32v20M19 52h10M20 20h8"/></g><g transform="rotate(14 40 34)"><path d="M35 14h10l-1 14a4 4 0 0 1-8 0zM40 32v20M35 52h10M36 20h8"/></g><path d="M32 4v5M26 6l2 4M38 6l-2 4"/></svg></div>
+        <span class="tl__dot" aria-hidden="true"></span>
+        <div class="tl__text" data-reveal="right"><span class="tl__time num">16.30</span><strong>Velkomstdrink</strong><span>Høvåg bedehus</span></div>
       </li>
-      <li>
-        <span class="timeline__time">17.00</span>
-        <span class="timeline__dot"></span>
-        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 34h52M10 34v4M54 34v4M14 38v18M50 38v18M26 34V20M38 34V20M26 16c-1 1.5-1 3 0 4 1-1 1-2.5 0-4zM38 16c-1 1.5-1 3 0 4 1-1 1-2.5 0-4zM15 34a4 1.6 0 0 1 8 0M41 34a4 1.6 0 0 1 8 0M31 34c0-4 2-6 2-9"/></svg>
-        <span class="timeline__text"><strong>Middag</strong> i Høvåg bedehus</span>
+      <li class="tl tl--flip">
+        <div class="tl__icon" data-reveal="right"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 34h52M10 34v4M54 34v4M14 38v18M50 38v18M26 34V20M38 34V20M26 16c-1 1.5-1 3 0 4 1-1 1-2.5 0-4zM38 16c-1 1.5-1 3 0 4 1-1 1-2.5 0-4zM15 34a4 1.6 0 0 1 8 0M41 34a4 1.6 0 0 1 8 0M31 34c0-4 2-6 2-9"/></svg></div>
+        <span class="tl__dot" aria-hidden="true"></span>
+        <div class="tl__text" data-reveal="left"><span class="tl__time num">17.00</span><strong>Middag</strong><span>Høvåg bedehus</span></div>
       </li>
-      <li>
-        <span class="timeline__time timeline__time--soft">utover kvelden</span>
-        <span class="timeline__dot timeline__dot--filled"></span>
-        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="12" r="4"/><circle cx="40" cy="10" r="4"/><path d="M24 16v14l-6 24M24 30l4 24M40 14l-5 18h12zM38 32l-2 22M42 32l3 22M24 21l8 3 8-3M24 21l-8 6"/></svg>
-        <span class="timeline__text"><strong>Festen fortsetter</strong> med dans</span>
+      <li class="tl">
+        <div class="tl__icon" data-reveal="left"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="12" r="4"/><circle cx="40" cy="10" r="4"/><path d="M24 16v14l-6 24M24 30l4 24M40 14l-5 18h12zM38 32l-2 22M42 32l3 22M24 21l8 3 8-3M24 21l-8 6"/></svg></div>
+        <span class="tl__dot tl__dot--end" aria-hidden="true"></span>
+        <div class="tl__text" data-reveal="right"><span class="tl__time tl__time--soft">utover kvelden</span><strong>Festen fortsetter</strong><span>med dans</span></div>
       </li>
+      <li class="timeline__track" aria-hidden="true"><span class="timeline__fill" id="timeline-fill"></span></li>
     </ol>
   </div>
 </section>
 
-<!-- 4 Sted -->
-<section id="sted" class="section section--wide">
-  <h2 class="center">Sted</h2>
-  <div class="cards">
-    <article class="card">
-      <div class="photo photo--card">
-        <span aria-hidden="true">Bilde: Flosta kirke</span>
-        <img src="bilder/flosta-kirke.jpg" alt="Flosta kirke" width="1200" height="800" loading="lazy" decoding="async" onerror="this.remove()">
-      </div>
-      <h3>Flosta kirke</h3>
-      <p class="card__meta">Vielsen · kl. 13.00</p>
-      <p>En hvit trekirke ved sjøen, der vi sier ja til hverandre. Kom gjerne litt før, så rekker alle å finne plassen sin.</p>
-      <p class="address">[Adresse, postnummer og sted]</p>
-      <iframe class="map" title="Kart over Flosta kirke" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://maps.google.com/maps?q=Flosta%20kirke&z=13&output=embed"></iframe>
-      <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Flosta%20kirke" target="_blank" rel="noopener">Få veibeskrivelse</a>
-    </article>
-    <article class="card">
-      <div class="photo photo--card">
-        <span aria-hidden="true">Bilde: Høvåg bedehus</span>
-        <img src="bilder/hovag-bedehus.jpg" alt="Høvåg bedehus" width="1200" height="800" loading="lazy" decoding="async" onerror="this.remove()">
-      </div>
-      <h3>Høvåg bedehus</h3>
-      <p class="card__meta">Festen · fra kl. 16.30</p>
-      <p>Her skåler vi, spiser middag og danser utover kvelden. Det er god plass til å parkere ved lokalet.</p>
-      <p class="address">[Adresse, postnummer og sted]</p>
-      <iframe class="map" title="Kart over Høvåg bedehus" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://maps.google.com/maps?q=H%C3%B8v%C3%A5g%20bedehus&z=13&output=embed"></iframe>
-      <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=H%C3%B8v%C3%A5g%20bedehus" target="_blank" rel="noopener">Få veibeskrivelse</a>
-    </article>
-  </div>
-</section>
-
-<!-- 4b Været -->
-<section id="vaer" class="rule-top">
-  <div class="section section--wide weather">
-    <div class="weather__head">
-      <h2>Været</h2>
-      <p class="weather__status" id="vaer-status" aria-live="polite">Henter værmeldingen …</p>
+<!-- 4 Steder, med været som en liten detalj -->
+<section id="steder" class="places">
+  <article class="place place--petal" data-reveal="wipe-left">
+    <div class="place__top">
+      <p class="place__meta">Vielsen · kl. 13.00</p>
+      <p class="wx" data-lat="58.5286" data-lon="8.9341" data-role="vielse" hidden></p>
     </div>
-    <div class="weather__grid">
-      <article class="wx" data-lat="58.5286" data-lon="8.9341" data-role="vielse">
-        <h3>Flosta kirke</h3>
-        <div class="wx__body"></div>
-      </article>
-      <article class="wx" data-lat="58.1716" data-lon="8.2445" data-role="fest">
-        <h3>Høvåg bedehus</h3>
-        <div class="wx__body"></div>
-      </article>
+    <h3 data-reveal="blur" style="--d:.35s">Flosta kirke</h3>
+    <p class="place__text">En hvit trekirke ved sjøen, der vi sier ja til hverandre. Kom gjerne litt før, så rekker alle å finne plassen sin.</p>
+    <p class="place__address">[Adresse, postnummer og sted]</p>
+    <iframe class="map" data-reveal="zoom" title="Kart over Flosta kirke" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=Flosta%20kirke&z=13&output=embed"></iframe>
+    <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Flosta%20kirke" target="_blank" rel="noopener">Veibeskrivelse</a>
+  </article>
+  <article class="place place--ash" data-reveal="wipe-right" style="--d:.15s">
+    <div class="place__top">
+      <p class="place__meta">Festen · fra kl. 16.30</p>
+      <p class="wx" data-lat="58.1716" data-lon="8.2445" data-role="fest" hidden></p>
     </div>
-    <p class="weather__credit">Værdata fra <a href="https://www.yr.no/nb" target="_blank" rel="noopener">Yr</a>, levert av Meteorologisk institutt og NRK.</p>
-  </div>
+    <h3 data-reveal="blur" style="--d:.5s">Høvåg bedehus</h3>
+    <p class="place__text">Her skåler vi, spiser middag og danser utover kvelden. Det er god plass til å parkere ved lokalet.</p>
+    <p class="place__address">[Adresse, postnummer og sted]</p>
+    <iframe class="map" data-reveal="zoom" title="Kart over Høvåg bedehus" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=H%C3%B8v%C3%A5g%20bedehus&z=13&output=embed"></iframe>
+    <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=H%C3%B8v%C3%A5g%20bedehus" target="_blank" rel="noopener">Veibeskrivelse</a>
+  </article>
 </section>
 
 <!-- 5 Gaveønsker -->
-<section id="gaver" class="rule-top">
-  <div class="section section--center gifts">
-    <h2>Gaveønsker</h2>
-    <p>Det største for oss er at du/dere kommer. Ønsker du å gi en gave, finner du ønskelistene våre her.</p>
-    <div class="gift-links">
-      <!-- TODO: bytt ut href="#" med lenkene til ønskelistene -->
-      <a class="gift" href="#" target="_blank" rel="noopener"><span class="gift__name">Kitch'n</span><span class="gift__cta">Se ønskelisten →</span></a>
-      <a class="gift" href="#" target="_blank" rel="noopener"><span class="gift__name">Ønskelister.no</span><span class="gift__cta">Se ønskelisten →</span></a>
+<section id="gaver" class="band band--parchment">
+  <div class="wrap gifts">
+    <div class="gifts__text" data-reveal="left">
+      <h2>Gaveønsker</h2>
+      <p>Det største for oss er at du kommer. Vil du gi en gave, finner du ønskelistene våre her. Pengegaver settes også stor pris på: <span class="num gifts__account">[0000 00 00000]</span>.</p>
     </div>
-    <p class="small-italic">Pengegaver settes også stor pris på · Kontonummer: [0000 00 00000]</p>
+    <div class="gifts__links">
+      <!-- TODO: bytt ut href="#" med lenkene til ønskelistene -->
+      <a class="gift" data-reveal="right" style="--d:.15s" href="#" target="_blank" rel="noopener">Kitch'n <span>Se listen →</span></a>
+      <a class="gift" data-reveal="right" style="--d:.3s" href="#" target="_blank" rel="noopener">Ønskelister.no <span>Se listen →</span></a>
+    </div>
   </div>
 </section>
 
 <!-- 6 Svar og kontakt -->
-<section id="svar" class="band">
-  <div class="section section--center">
-    <h2>Svar og kontakt</h2>
-    <div class="boxes">
-      <div class="box">
-        <p class="box__title">Svar utbedes innen<br>1. april 2027</p>
-        <div class="contact">
-          <span>Mathilde · 458 03 150</span>
-          <span class="contact__btns"><a class="btn btn--small" href="tel:+4745803150">Ring</a><a class="btn btn--small" href="sms:+4745803150">Send sms</a></span>
-        </div>
-        <div class="contact">
-          <span>Markus · 947 88 538</span>
-          <span class="contact__btns"><a class="btn btn--small" href="tel:+4794788538">Ring</a><a class="btn btn--small" href="sms:+4794788538">Send sms</a></span>
-        </div>
+<section id="svar" class="band band--toffee">
+  <div class="wrap">
+    <h2 class="rsvp__title" data-reveal="blur">Svar innen 1. april</h2>
+    <p class="rsvp__lead" data-reveal="up" style="--d:.15s">Ring eller send sms til en av oss.</p>
+    <div class="rsvp">
+      <div class="rsvp__person" data-reveal="up" style="--d:.25s">
+        <p class="rsvp__name">Mathilde</p>
+        <a class="rsvp__phone num" href="tel:+4745803150">458 03 150</a>
+        <a class="rsvp__sms" href="sms:+4745803150">Send sms</a>
       </div>
-      <div class="box">
-        <p class="box__title">Toastmastere</p>
-        <p class="box__note">Ønsker du å holde tale eller bidra med underholdning? Ta kontakt med toastmasterne våre.</p>
-        <p class="contact">Synne Backe<br><a href="tel:+4798876885">988 76 885</a></p>
-        <p class="contact">Maren Ryder Lislevand<br><a href="tel:+4797473518">974 73 518</a></p>
+      <div class="rsvp__person" data-reveal="up" style="--d:.4s">
+        <p class="rsvp__name">Markus</p>
+        <a class="rsvp__phone num" href="tel:+4794788538">947 88 538</a>
+        <a class="rsvp__sms" href="sms:+4794788538">Send sms</a>
       </div>
     </div>
+    <div class="toast" data-reveal="fade" style="--d:.2s">
+      <span>Tale eller innslag? Kontakt toastmasterne:</span>
+      <span>Synne Backe <a class="num" href="tel:+4798876885">988 76 885</a></span>
+      <span>Maren Ryder Lislevand <a class="num" href="tel:+4797473518">974 73 518</a></span>
+    </div>
+    <p class="footer" data-reveal="up">Mathilde <em>&amp;</em> Markus · <span class="num">19.06.2027</span></p>
   </div>
 </section>
 
 </main>
-
-<!-- 7 Footer -->
-<footer class="footer">
-  <div class="heart-divider heart-divider--wide" aria-hidden="true"><span></span><svg viewBox="0 0 16 14"><path d="M8 13S1 8.6 1 4.3A3.3 3.3 0 0 1 8 2.8a3.3 3.3 0 0 1 7 1.5C15 8.6 8 13 8 13z"/></svg><span></span></div>
-  <p class="script footer__sig">Mathilde ♡ Markus <span class="footer__sep">·</span> 19.06.2027</p>
-</footer>
 
 <script src="script.js"></script>
 </body>
