@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T19:43:37.196Z",
+        "reason": "user pinned the inspo/ Warm & Soothing palette; Parchment #F4EFE9 is its ground"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T19:43:37.203Z",
+        "reason": "user confirmed design C; only the ampersand is italic, the names are set roman"
+      }
+    ]
+  }
+}
