@@ -136,6 +136,24 @@ p { margin: 0; }
 .btn:hover { background: var(--text); color: var(--bg); }
 .btn--small { min-height: 44px; padding: 0 20px; font-family: var(--serif-body); font-size: 14px; letter-spacing: .16em; }
 
+/* 4b Været */
+.weather { max-width: 860px; gap: 40px; }
+.weather__head { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.weather__status { font-style: italic; min-height: 1.65em; }
+.weather__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.wx { border: 1px solid var(--line); padding: 32px 32px 28px; display: flex; flex-direction: column; gap: 14px; }
+.wx__body { min-height: 172px; display: flex; flex-direction: column; gap: 10px; }
+.wx__label { font-family: var(--serif-display); font-size: 15px; letter-spacing: .24em; text-transform: uppercase; }
+.wx__main { display: flex; align-items: center; gap: 16px; }
+.wx__icon { width: 64px; height: 64px; flex: none; fill: none; stroke: var(--text); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.wx__temp { font-family: var(--serif-display); font-size: 64px; font-weight: 300; line-height: 1; font-variant-numeric: lining-nums; }
+.wx__facts { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 4px 0 0; }
+.wx__facts div { display: flex; flex-direction: column; }
+.wx__facts dt { font-size: 14px; letter-spacing: .16em; text-transform: uppercase; }
+.wx__facts dd { margin: 0; font-size: 21px; font-variant-numeric: lining-nums; }
+.wx__error { font-style: italic; }
+.weather__credit { text-align: center; font-size: 16px; font-style: italic; }
+
 /* 5 Gaver */
 .gifts { max-width: 820px; gap: 40px; }
 .gifts > p:first-of-type { max-width: 560px; }
@@ -221,6 +239,13 @@ p.contact a { display: inline-block; padding: 8px 6px; margin: -2px 0; }
   .card { padding: 18px; gap: 14px; }
   .map { height: 200px; }
   .card .btn { align-self: stretch; min-height: 50px; }
+
+  .weather { gap: 28px; padding: 64px 20px; }
+  .weather__grid { grid-template-columns: 1fr; gap: 20px; }
+  .wx { padding: 24px 20px; }
+  .wx__body { min-height: 0; }
+  .wx__temp { font-size: 54px; }
+  .wx__facts { gap: 8px 28px; }
 
   .gifts { gap: 24px; }
   .gift-links { grid-template-columns: 1fr; gap: 16px; }
