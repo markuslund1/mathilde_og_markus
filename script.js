@@ -110,31 +110,21 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
   }, { passive: true });
 })();
 
-// Toppfelt med burgermeny når hovedmenyen er ute av synet
+// Burgermenyen i toppfeltet, som alltid er synlig
 (function () {
   var bar = document.getElementById('topbar'), btn = bar.querySelector('.burger');
-  var menu = document.getElementById('meny'), main = document.getElementById('hovedmeny');
+  var menu = document.getElementById('meny');
   function setOpen(open) {
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Lukk meny' : 'Åpne meny');
     menu.classList.toggle('is-open', open);
-  }
-  function setShown(shown) {
-    bar.classList.toggle('is-shown', shown);
-    if (!shown) setOpen(false);
   }
   btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
   menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') setOpen(false); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
   });
-  document.addEventListener('click', function (e) {
-    if (!bar.contains(e.target)) setOpen(false);
-  });
-  if (!('IntersectionObserver' in window)) { setShown(true); return; }
-  new IntersectionObserver(function (en) {
-    setShown(!en[0].isIntersecting && en[0].boundingClientRect.top < 0);
-  }).observe(main);
+  document.addEventListener('click', function (e) { if (!bar.contains(e.target)) setOpen(false); });
 })();
 
 // Været fra Yr (MET Norway Locationforecast 2.0) som en liten linje ved hvert sted
@@ -177,35 +167,50 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
     return thunder ? w + ' og torden' : w;
   }
 
-  // Strektegnede værsymboler i samme stil som programikonene
+  // Strektegnede, levende værsymboler: solstrålene roterer, skyene driver, regnet drypper
   function sun(cx, cy, r, ray) {
-    var s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>';
+    var s = '<g class="wx-rays" style="transform-origin:' + cx + 'px ' + cy + 'px">';
     for (var i = 0; i < 8; i++) {
       var a = i * Math.PI / 4, c = Math.cos(a), n = Math.sin(a);
       s += '<path d="M' + (cx + (r + 4) * c).toFixed(1) + ' ' + (cy + (r + 4) * n).toFixed(1) + 'L' +
         (cx + (r + ray) * c).toFixed(1) + ' ' + (cy + (r + ray) * n).toFixed(1) + '"/>';
     }
-    return s;
+    return s + '</g><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>';
   }
   function moon(cx, cy, r) {
-    return '<path d="M' + (cx + r * .4) + ' ' + (cy - r) + 'a' + r + ' ' + r + ' 0 1 0 ' + r * .6 + ' ' + r * 1.6 +
+    return '<path class="wx-moon" d="M' + (cx + r * .4) + ' ' + (cy - r) + 'a' + r + ' ' + r + ' 0 1 0 ' + r * .6 + ' ' + r * 1.6 +
       'a' + r * .85 + ' ' + r * .85 + ' 0 0 1 -' + r * .6 + ' -' + r * 1.6 + 'z"/>';
+  }
+  function falling(cls, shapes) {
+    return shapes.map(function (d, i) {
+      return '<g class="' + cls + '" style="animation-delay:' + (-i * 0.37).toFixed(2) + 's">' + d + '</g>';
+    }).join('');
   }
   function icon(code) {
     var base = code.split('_')[0], night = /_night$/.test(code), g;
     if (base === 'clearsky') g = night ? moon(30, 32, 14) : sun(32, 32, 10, 9);
-    else if (base === 'fog') g = '<path d="M12 24h40M8 32h48M14 40h36M20 48h24"/>';
-    else if (base === 'fair') g = (night ? moon(24, 26, 12) : sun(26, 28, 9, 7)) + '<path d="M34 48h14a6 6 0 0 0 0-12 8 8 0 0 0-14 1 6 6 0 0 0 0 11z"/>';
+    else if (base === 'fog') g = '<g class="wx-fog"><path d="M12 24h40M14 40h36"/></g><g class="wx-fog wx-fog--b"><path d="M8 32h48M20 48h24"/></g>';
+    else if (base === 'fair') g = (night ? moon(24, 26, 12) : sun(26, 28, 9, 7)) + '<path class="wx-cloud" d="M34 48h14a6 6 0 0 0 0-12 8 8 0 0 0-14 1 6 6 0 0 0 0 11z"/>';
     else {
       var soft = base === 'partlycloudy' || /showers/.test(base);
-      g = (soft ? (night ? moon(20, 20, 9) : sun(20, 20, 6, 5)) + '<path d="M24 44h22a8 8 0 0 0 1-16 11 11 0 0 0-21-2 9 9 0 0 0-2 18z"/>'
-        : '<path d="M20 46h26a9 9 0 0 0 1-18 13 13 0 0 0-25-2 10 10 0 0 0-2 20z"/>');
-      if (/thunder/.test(base)) g += '<path d="M33 48l-4 7h6l-4 7"/>';
-      else if (/sleet/.test(base)) g += '<path d="M24 51l-2 5M40 51l-2 5"/><circle cx="32" cy="55" r=".8"/>';
-      else if (/snow/.test(base)) g += '<circle cx="24" cy="54" r=".8"/><circle cx="32" cy="57" r=".8"/><circle cx="40" cy="54" r=".8"/>';
-      else if (/rain/.test(base)) g += /heavy/.test(base) ? '<path d="M22 51l-2 6M30 51l-2 6M38 51l-2 6M46 51l-2 6"/>' : '<path d="M26 51l-2 5M34 51l-2 5M42 51l-2 5"/>';
+      g = (soft ? (night ? moon(20, 20, 9) : sun(20, 20, 6, 5)) + '<path class="wx-cloud" d="M24 44h22a8 8 0 0 0 1-16 11 11 0 0 0-21-2 9 9 0 0 0-2 18z"/>'
+        : '<path class="wx-cloud" d="M20 46h26a9 9 0 0 0 1-18 13 13 0 0 0-25-2 10 10 0 0 0-2 20z"/>');
+      if (/thunder/.test(base)) g += '<path class="wx-bolt" d="M33 48l-4 7h6l-4 7"/>';
+      if (/sleet/.test(base)) g += falling('wx-drop', ['<path d="M24 51l-2 5"/>', '<circle cx="32" cy="53" r="1"/>', '<path d="M40 51l-2 5"/>']);
+      else if (/snow/.test(base)) g += falling('wx-flake', ['<circle cx="24" cy="53" r="1.2"/>', '<circle cx="32" cy="53" r="1.2"/>', '<circle cx="40" cy="53" r="1.2"/>']);
+      else if (/rain/.test(base)) g += falling('wx-drop', /heavy/.test(base)
+        ? ['<path d="M22 51l-2 6"/>', '<path d="M30 51l-2 6"/>', '<path d="M38 51l-2 6"/>', '<path d="M46 51l-2 6"/>']
+        : ['<path d="M26 51l-2 5"/>', '<path d="M34 51l-2 5"/>', '<path d="M42 51l-2 5"/>']);
     }
-    return '<svg viewBox="0 0 64 64" aria-hidden="true">' + g + '</svg>';
+    return '<svg class="wx__icon" viewBox="0 0 64 64" aria-hidden="true">' + g + '</svg>';
+  }
+  // Bølgende vindstriper; jo mer vind, jo raskere bølger de
+  function wind(ms) {
+    var dur = Math.max(0.9, 4 - ms * 0.3).toFixed(2) + 's';
+    return '<svg class="wx__wind" viewBox="0 0 64 64" aria-hidden="true" style="--wind:' + dur + '">' +
+      '<path class="wx-gust" d="M6 22c8-6 14 6 22 0s14-6 22 0c4 3 8 3 10 0"/>' +
+      '<path class="wx-gust wx-gust--b" d="M4 34c8-6 14 6 22 0s14-6 22 0c4 3 8 3 12 0"/>' +
+      '<path class="wx-gust wx-gust--c" d="M10 46c8-6 14 6 22 0s12-5 18-1"/></svg>';
   }
 
   function deg(t) { return String(Math.round(t)).replace('-', '−') + '°'; }
@@ -227,10 +232,12 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
           });
           when = 'i dag';
         }
-        var det = e.data.instant.details, code = next(e).summary.symbol_code;
-        spot.innerHTML = icon(code) + '<span>' + (when === 'i dag' ? 'I dag: ' : '') + deg(det.air_temperature) + ' ' +
-          describe(code.split('_')[0]).toLowerCase() + ' · ' + Math.round(det.wind_speed) + ' m/s' +
-          (when === 'i dag' ? '' : ' · ' + when) + ' · ' + YR + '</span>';
+        var det = e.data.instant.details, code = next(e).summary.symbol_code, today = when === 'i dag';
+        spot.innerHTML = icon(code) +
+          '<span class="wx__text"><span class="wx__temp num">' + deg(det.air_temperature) + '</span> ' +
+          (today ? 'i dag, ' : '') + describe(code.split('_')[0]).toLowerCase() + (today ? '' : ' ' + when) + '</span>' +
+          '<span class="wx__windbox">' + wind(det.wind_speed) + '<span class="num">' + Math.round(det.wind_speed) + ' m/s</span></span>' +
+          '<span class="wx__src">' + YR + '</span>';
         spot.title = when === 'i dag' ? 'Været nå. Varselet for 19. juni kommer omtrent ti dager før.' : 'Varsel for bryllupsdagen';
         spot.hidden = false;
       })
