@@ -136,6 +136,34 @@ p { margin: 0; }
 .btn:hover { background: var(--text); color: var(--bg); }
 .btn--small { min-height: 44px; padding: 0 20px; font-family: var(--serif-body); font-size: 14px; letter-spacing: .16em; }
 
+/* 4b Været */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.weather { max-width: 1000px; gap: 48px; }
+.weather__head { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.weather__status { max-width: 560px; font-style: italic; }
+.weather__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.wx { border: 1px solid var(--line); padding: 36px 36px 28px; display: flex; flex-direction: column; gap: 24px; }
+.wx__body { min-height: 220px; }
+.wx__now { display: flex; flex-direction: column; gap: 6px; }
+.wx__label { font-family: var(--serif-display); font-size: 15px; letter-spacing: .24em; text-transform: uppercase; }
+.wx__main { display: flex; align-items: center; gap: 18px; margin-top: 8px; }
+.wx__icon { width: 64px; height: 64px; flex: none; fill: none; stroke: var(--text); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.wx__temp { font-family: var(--serif-display); font-size: 64px; font-weight: 300; line-height: 1; font-variant-numeric: lining-nums; }
+.wx__desc { font-family: var(--serif-display); font-size: 26px; line-height: 1.2; }
+.wx__facts { display: flex; gap: 32px; margin: 10px 0 0; }
+.wx__facts div { display: flex; flex-direction: column; }
+.wx__facts dt { font-size: 14px; letter-spacing: .16em; text-transform: uppercase; }
+.wx__facts dd { margin: 0; font-size: 21px; }
+.wx__facts small { font-size: 15px; font-style: italic; }
+.wx__rows { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line-soft); }
+.wx__rows li { display: grid; grid-template-columns: 1fr 40px 56px 72px; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
+.wx__rows .wx__icon { width: 36px; height: 36px; stroke-width: 1.6; }
+.wx__rtemp { font-family: var(--serif-display); font-size: 24px; text-align: right; font-variant-numeric: lining-nums; }
+.wx__rrain { font-size: 16px; text-align: right; }
+.wx__error { font-style: italic; }
+.wx__yr { margin-top: auto; align-self: flex-start; padding: 6px 0; text-underline-offset: 5px; }
+.weather__credit { text-align: center; font-size: 16px; font-style: italic; }
+
 /* 5 Gaver */
 .gifts { max-width: 820px; gap: 40px; }
 .gifts > p:first-of-type { max-width: 560px; }
@@ -221,6 +249,13 @@ p.contact a { display: inline-block; padding: 8px 6px; margin: -2px 0; }
   .card { padding: 18px; gap: 14px; }
   .map { height: 200px; }
   .card .btn { align-self: stretch; min-height: 50px; }
+
+  .weather { gap: 32px; padding: 64px 20px; }
+  .weather__grid { grid-template-columns: 1fr; gap: 28px; }
+  .wx { padding: 26px 20px 20px; gap: 18px; }
+  .wx__body { min-height: 0; }
+  .wx__temp { font-size: 54px; }
+  .wx__desc { font-size: 24px; }
 
   .gifts { gap: 24px; }
   .gift-links { grid-template-columns: 1fr; gap: 16px; }
