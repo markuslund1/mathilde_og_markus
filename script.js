@@ -1,12 +1,13 @@
 var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Nedtelling til vielsen: teller opp hver gang den kommer inn i synet, og sekundene tikker
+// Nedtelling til vielsen: teller opp første gang den vises, og sekundene tikker
 (function () {
   var target = new Date('2027-06-19T13:00:00+02:00');
-  var el = ['days', 'hours', 'minutes', 'seconds'].map(function (id) { return document.getElementById('cd-' + id); });
+  var ids = ['days', 'hours', 'minutes', 'seconds'];
+  var el = ids.map(function (id) { return document.getElementById('cd-' + id); });
   var label = document.getElementById('cd-label');
   var band = document.querySelector('.countdown');
-  var counting = false, start = null, DUR = 1600;
+  var start = null, DUR = 1600;
   function pad(n) { return String(n).padStart(2, '0'); }
   function parts() {
     var ms = Math.max(0, target - new Date());
@@ -21,54 +22,54 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
     });
   }
   function countUp(t) {
-    if (!counting) return;
     if (start === null) start = t;
-    var k = Math.min(1, (t - start) / DUR), e = 1 - Math.pow(1 - k, 4);
-    show(parts().slice(0, 4).map(function (v) { return Math.round(v * e); }), false);
-    if (k < 1) requestAnimationFrame(countUp); else counting = false;
+    var k = Math.min(1, (t - start) / DUR), e = 1 - Math.pow(1 - k, 4), p = parts();
+    show(p.slice(0, 4).map(function (v) { return Math.round(v * e); }), false);
+    if (k < 1) requestAnimationFrame(countUp); else run();
   }
-  var timer = setInterval(function () {
-    var p = parts();
-    if (!counting) show(p, true);
-    if (p[4] === 0) { label.textContent = 'Vi har sagt ja!'; clearInterval(timer); }
-  }, 1000);
-  show(parts(), false);
-  if (REDUCED || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (en) {
-    if (en[0].isIntersecting) { counting = true; start = null; requestAnimationFrame(countUp); }
-    else { counting = false; show([0, 0, 0, 0], false); }
-  }, { threshold: 0.3 }).observe(band);
+  function run() {
+    function tick() {
+      var p = parts();
+      show(p, true);
+      if (p[4] === 0) { label.textContent = 'Vi har sagt ja!'; clearInterval(timer); }
+    }
+    var timer = setInterval(tick, 1000);
+    tick();
+  }
+  if (REDUCED || !('IntersectionObserver' in window)) { run(); return; }
+  show([0, 0, 0, 0], false);
+  var io = new IntersectionObserver(function (en) {
+    if (en[0].isIntersecting) { io.disconnect(); requestAnimationFrame(countUp); }
+  }, { threshold: 0.4 });
+  io.observe(band);
 })();
 
-// Innhold som glir og fader inn når det scrolles inn i synet, og ut igjen når det forlater det
+// Innhold som glir og fader inn når det scrolles inn i synet
 (function () {
   var items = document.querySelectorAll('[data-reveal]');
   if (REDUCED || !('IntersectionObserver' in window)) {
     Array.prototype.forEach.call(items, function (n) { n.classList.add('is-in'); });
     return;
   }
-  // Vi observerer en forelder som ikke selv animeres, så flytting og klipping ikke får
-  // elementene til å blinke inn og ut. Klippede felt følger forelderen til feltet.
+  // Elementer som er klippet bort (eller ligger inni noe som er det) blir aldri «synlige» for
+  // IntersectionObserver, så de følger forelderen til det klippede feltet i stedet.
   var groups = new Map();
   Array.prototype.forEach.call(items, function (n) {
     var clip = n.closest('[data-reveal^="wipe"], [data-reveal="photo"]');
-    var anchor = clip ? clip.parentElement : n.parentElement;
-    while (anchor.hasAttribute('data-reveal')) anchor = anchor.parentElement;
+    var anchor = clip ? clip.parentElement : n;
     if (!groups.has(anchor)) groups.set(anchor, []);
     groups.get(anchor).push(n);
   });
-  var settle = new WeakMap();
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
       groups.get(e.target).forEach(function (n) {
-        n.classList.toggle('is-in', e.isIntersecting);
-        if (n.getAttribute('data-reveal') !== 'photo') return;
-        clearTimeout(settle.get(n));
-        n.classList.remove('is-settled');
-        if (e.isIntersecting) settle.set(n, setTimeout(function () { n.classList.add('is-settled'); }, 2300));
+        n.classList.add('is-in');
+        if (n.getAttribute('data-reveal') === 'photo') setTimeout(function () { n.classList.add('is-settled'); }, 2300);
       });
     });
-  }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
   groups.forEach(function (_, anchor) { io.observe(anchor); });
 })();
 
@@ -109,22 +110,14 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
   }, { passive: true });
 })();
 
-// Toppfelt med burgermeny når hovedmenyen er ute av synet.
-// Sjekkes ved hver scroll i stedet for bare når menyen krysser kanten, så feltet
-// alltid er der når man er nedover på siden (også etter hopp via lenker og ved innlasting).
+// Burgermenyen i toppfeltet, som alltid er synlig
 (function () {
   var bar = document.getElementById('topbar'), btn = bar.querySelector('.burger');
-  var menu = document.getElementById('meny'), main = document.getElementById('hovedmeny');
+  var menu = document.getElementById('meny');
   function setOpen(open) {
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Lukk meny' : 'Åpne meny');
     menu.classList.toggle('is-open', open);
-  }
-  function check() {
-    var shown = main.getBoundingClientRect().bottom < 0;
-    if (shown === bar.classList.contains('is-shown')) return;
-    bar.classList.toggle('is-shown', shown);
-    if (!shown) setOpen(false);
   }
   btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
   menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') setOpen(false); });
@@ -132,17 +125,6 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
     if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
   });
   document.addEventListener('click', function (e) { if (!bar.contains(e.target)) setOpen(false); });
-  var queued = false;
-  function onScroll() {
-    if (queued) return; queued = true;
-    requestAnimationFrame(function () { queued = false; check(); });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  window.addEventListener('load', check);
-  window.addEventListener('pageshow', check);
-  window.addEventListener('hashchange', check);
-  check();
 })();
 
 // Været fra Yr (MET Norway Locationforecast 2.0) som en liten linje ved hvert sted
