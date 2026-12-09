@@ -1,55 +1,41 @@
 // Nedtelling til vielsen
 (function () {
   var target = new Date('2027-06-19T13:00:00+02:00');
-  var d = document.getElementById('cd-days');
-  var h = document.getElementById('cd-hours');
-  var m = document.getElementById('cd-minutes');
+  var el = {
+    d: document.getElementById('cd-days'), h: document.getElementById('cd-hours'),
+    m: document.getElementById('cd-minutes'), s: document.getElementById('cd-seconds')
+  };
+  var label = document.getElementById('cd-label');
+  function pad(n) { return String(n).padStart(2, '0'); }
   function tick() {
     var ms = Math.max(0, target - new Date());
-    d.textContent = Math.floor(ms / 864e5);
-    h.textContent = Math.floor(ms / 36e5) % 24;
-    m.textContent = Math.floor(ms / 6e4) % 60;
+    el.d.textContent = Math.floor(ms / 864e5);
+    el.h.textContent = pad(Math.floor(ms / 36e5) % 24);
+    el.m.textContent = pad(Math.floor(ms / 6e4) % 60);
+    el.s.textContent = pad(Math.floor(ms / 1e3) % 60);
+    if (ms === 0) { label.textContent = 'Vi har sagt ja!'; clearInterval(timer); }
   }
+  var timer = setInterval(tick, 1000);
   tick();
-  setInterval(tick, 30000);
 })();
 
-// Mobilmeny
+// Været fra Yr (MET Norway Locationforecast 2.0) som en liten linje ved hvert sted
 (function () {
-  var btn = document.querySelector('.nav__toggle');
-  var links = document.getElementById('meny');
-  function set(open) {
-    btn.setAttribute('aria-expanded', String(open));
-    btn.setAttribute('aria-label', open ? 'Lukk meny' : 'Åpne meny');
-    links.classList.toggle('is-open', open);
-  }
-  btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
-  links.addEventListener('click', function (e) { if (e.target.tagName === 'A') set(false); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
-  });
-})();
-
-// Været fra Yr (MET Norway Locationforecast 2.0, complete)
-(function () {
-  var cards = document.querySelectorAll('.wx');
-  var status = document.getElementById('vaer-status');
-  if (!cards.length || !window.fetch) return;
+  var spots = document.querySelectorAll('.wx');
+  if (!spots.length || !window.fetch) return;
   // Etter bryllupshelgen trengs ikke værmeldingen lenger
-  if (new Date() > new Date('2027-06-21T00:00:00+02:00')) {
-    document.getElementById('vaer').hidden = true;
-    document.querySelector('a[href="#vaer"]').hidden = true;
-    return;
-  }
+  if (new Date() > new Date('2027-06-21T00:00:00+02:00')) return;
 
   var DAY = '2027-06-19';
   // Ett tidspunkt per sted (UTC; sommertid er UTC+2), og vinduet vi godtar rundt det
   var SLOTS = {
-    vielse: { label: 'Vielsen', at: '11:00', from: '09:00', to: '13:00' }, // kl. 13
-    fest: { label: 'Festen', at: '15:00', from: '14:00', to: '19:00' }     // kl. 17
+    vielse: { at: '11:00', from: '09:00', to: '13:00' }, // kl. 13
+    fest: { at: '15:00', from: '14:00', to: '19:00' }    // kl. 17
   };
   var fmtHour = new Intl.DateTimeFormat('nb-NO', { hour: '2-digit', timeZone: 'Europe/Oslo' });
+  var YR = '<a href="https://www.yr.no/nb" target="_blank" rel="noopener">Yr</a>';
 
+  function next(e) { return e.data.next_1_hours || e.data.next_6_hours || null; }
   function pick(series, slot) {
     var from = new Date(DAY + 'T' + slot.from + 'Z'), to = new Date(DAY + 'T' + slot.to + 'Z');
     var at = new Date(DAY + 'T' + slot.at + 'Z'), best = null;
@@ -60,7 +46,6 @@
     });
     return best;
   }
-  function next(e) { return e.data.next_1_hours || e.data.next_6_hours || null; }
 
   var WORDS = {
     clearsky: 'Klarvær', fair: 'Lettskyet', partlycloudy: 'Delvis skyet', cloudy: 'Skyet', fog: 'Tåke',
@@ -102,50 +87,28 @@
       else if (/snow/.test(base)) g += '<circle cx="24" cy="54" r=".8"/><circle cx="32" cy="57" r=".8"/><circle cx="40" cy="54" r=".8"/>';
       else if (/rain/.test(base)) g += /heavy/.test(base) ? '<path d="M22 51l-2 6M30 51l-2 6M38 51l-2 6M46 51l-2 6"/>' : '<path d="M26 51l-2 5M34 51l-2 5M42 51l-2 5"/>';
     }
-    return '<svg class="wx__icon" viewBox="0 0 64 64" role="img" aria-label="' + describe(base) + '">' + g + '</svg>';
+    return '<svg viewBox="0 0 64 64" aria-hidden="true">' + g + '</svg>';
   }
 
   function deg(t) { return String(Math.round(t)).replace('-', '−') + '°'; }
-  function num(x) { return (Math.round(x * 10) / 10).toString().replace('.', ','); }
 
-  function render(card, e, label) {
-    var det = e.data.instant.details, nx = next(e);
-    var code = nx.summary.symbol_code, base = code.split('_')[0];
-    var rain = nx.details && nx.details.precipitation_amount;
-    var sunny = /^(clearsky|fair|partlycloudy)$/.test(base) && !/_night$/.test(code);
-    var uv = det.ultraviolet_index_clear_sky;
-    var extra = '';
-    if (rain > 0) extra = '<div><dt>Nedbør</dt><dd>' + num(rain) + ' mm</dd></div>';
-    else if (sunny && uv != null && uv >= 1) extra = '<div><dt>UV</dt><dd>' + Math.round(uv) + '</dd></div>';
-    var feels = det.apparent_air_temperature;
-    card.querySelector('.wx__body').innerHTML =
-      '<p class="wx__label">' + label + '</p>' +
-      '<div class="wx__main">' + icon(code) + '<span class="wx__temp">' + deg(det.air_temperature) + '</span></div>' +
-      '<dl class="wx__facts">' +
-      (feels != null ? '<div><dt>Føles som</dt><dd>' + deg(feels) + '</dd></div>' : '') +
-      '<div><dt>Vind</dt><dd>' + Math.round(det.wind_speed) + ' m/s</dd></div>' + extra +
-      '</dl>';
-  }
-
-  var results = Array.prototype.map.call(cards, function (card) {
-    var lat = (+card.getAttribute('data-lat')).toFixed(4), lon = (+card.getAttribute('data-lon')).toFixed(4);
-    var slot = SLOTS[card.getAttribute('data-role')];
-    return fetch('https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=' + lat + '&lon=' + lon)
+  Array.prototype.forEach.call(spots, function (spot) {
+    var lat = (+spot.getAttribute('data-lat')).toFixed(4), lon = (+spot.getAttribute('data-lon')).toFixed(4);
+    var slot = SLOTS[spot.getAttribute('data-role')];
+    fetch('https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=' + lat + '&lon=' + lon)
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) {
-        var series = j.properties.timeseries, e = pick(series, slot);
-        if (e) { render(card, e, slot.label + ' · kl. ' + fmtHour.format(new Date(e.time))); return true; }
-        render(card, series[0], 'Nå');
-        return false;
+        var e = pick(j.properties.timeseries, slot);
+        if (e) {
+          var det = e.data.instant.details, code = next(e).summary.symbol_code;
+          spot.innerHTML = icon(code) + '<span>' + deg(det.air_temperature) + ' ' +
+            describe(code.split('_')[0]).toLowerCase() + ' · ' + Math.round(det.wind_speed) + ' m/s · kl. ' +
+            fmtHour.format(new Date(e.time)) + ' · ' + YR + '</span>';
+        } else {
+          spot.innerHTML = '<span>Værvarsel fra ' + YR + ' ca. ti dager før</span>';
+        }
+        spot.hidden = false;
       })
-      .catch(function () {
-        card.querySelector('.wx__body').innerHTML = '<p class="wx__error">Fikk ikke hentet været.</p>';
-        return null;
-      });
-  });
-  Promise.all(results).then(function (r) {
-    if (r.every(function (x) { return x === null; })) status.textContent = 'Se værmeldingen på Yr.';
-    else if (r.some(function (x) { return x === true; })) status.textContent = 'Lørdag 19. juni';
-    else status.textContent = 'Varselet for 19. juni kommer omtrent ti dager før. Til da: været nå.';
+      .catch(function () { /* uten vær er siden like fin */ });
   });
 })();
