@@ -8,7 +8,7 @@ Bryllupsnettside: én statisk side (HTML/CSS/JS), ingen database og ingen bygges
 - `bilder/` – legg egne bilder her (se `bilder/LES-MEG.md`)
 
 ## Fylle inn plassholdere
-Søk etter `[` og `href="#"` i `index.html`: adresser, kontonummer og lenker til ønskelistene.
+Søk etter `[` i `index.html`: adresser og kontonummer.
 
 ## Publisering på Vercel
 Importer repoet på vercel.com/new, velg Framework Preset **Other**, la build-kommando og output-mappe stå tomme, og trykk Deploy.

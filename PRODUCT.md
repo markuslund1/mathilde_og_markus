@@ -26,7 +26,7 @@ Personlig invitasjon fra Mathilde og Markus, ikke en mal fra en bryllupstjeneste
 - Statisk HTML/CSS/JS uten byggesteg, publisert på Vercel fra `main`.
 - Norsk bokmål (`lang="nb"`).
 - Nedtelling til vielsen (med sekunder); værmelding fra Yr som en liten linje ved hvert sted (dagens vær til varselet for 19. juni finnes); burgermeny i et fast toppfelt som alltid er synlig; scroll-animasjoner som kjøres én gang og som respekterer «redusert bevegelse»; innebygde Google-kart og veibeskrivelseslenker.
-- Ennå ikke utfylt: adresser for begge steder, kontonummer, lenker til ønskelistene (plassholdere i `[ ]` og `href="#"`).
+- Ennå ikke utfylt: adresser for begge steder og kontonummer (plassholdere i `[ ]`).
 
 ## Evidence on Hand
 - Ekte navn, datoer, steder og telefonnumre står i `index.html`.
