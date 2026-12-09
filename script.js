@@ -25,4 +25,7 @@
   }
   btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
   links.addEventListener('click', function (e) { if (e.target.tagName === 'A') set(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+  });
 })();
