@@ -289,6 +289,7 @@ em { font-style: italic; }
 .topbar__menu.is-open a:nth-child(3) { transition-delay: .1s; }
 .topbar__menu.is-open a:nth-child(4) { transition-delay: .15s; }
 .topbar__menu.is-open a:nth-child(5) { transition-delay: .2s; }
+.topbar__menu.is-open a:nth-child(6) { transition-delay: .25s; }
 .topbar__menu a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 html { scroll-padding-top: 64px; }
 
