@@ -1,45 +1,108 @@
 var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Nedtelling til vielsen: teller opp første gang den vises, og sekundene tikker
+// Nedtelling til vielsen: hvert siffer står på et hjul, som på en kodelås.
+// Første gang feltet vises snurrer hjulene frem til riktig tall; deretter ruller de ett hakk om gangen.
 (function () {
   var target = new Date('2027-06-19T13:00:00+02:00');
-  var ids = ['days', 'hours', 'minutes', 'seconds'];
-  var el = ids.map(function (id) { return document.getElementById('cd-' + id); });
   var label = document.getElementById('cd-label');
   var band = document.querySelector('.countdown');
-  var start = null, DUR = 1600;
-  function pad(n) { return String(n).padStart(2, '0'); }
+  // Hver enhet: hvor mange sifre, og hvor mange tall hvert hjul har (minutter og sekunder har 0–5 på tierhjulet)
+  var units = [
+    { id: 'days', bases: null },
+    { id: 'hours', bases: [3, 10] },
+    { id: 'minutes', bases: [6, 10] },
+    { id: 'seconds', bases: [6, 10] }
+  ].map(function (u) { u.el = document.getElementById('cd-' + u.id); u.wheels = []; return u; });
+
   function parts() {
     var ms = Math.max(0, target - new Date());
     return [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60, ms];
   }
-  function show(vals, animateChange) {
-    vals.slice(0, 4).forEach(function (v, i) {
-      var txt = i ? pad(v) : String(v);
-      if (el[i].textContent === txt) return;
-      el[i].textContent = txt;
-      if (animateChange && !REDUCED) { el[i].classList.remove('tick'); void el[i].offsetWidth; el[i].classList.add('tick'); }
+
+  // Et hjul har tallene sine tre ganger etter hverandre; i ro står det i den midterste runden,
+  // så det alltid finnes et tall over og under å rulle til.
+  function makeWheel(base) {
+    var w = document.createElement('span'), strip = document.createElement('span');
+    w.className = 'wheel'; strip.className = 'wheel__strip';
+    for (var r = 0; r < 3; r++) for (var d = 0; d < base; d++) {
+      var c = document.createElement('span'); c.className = 'wheel__cell'; c.textContent = d; strip.appendChild(c);
+    }
+    w.appendChild(strip);
+    return { el: w, strip: strip, base: base, value: 0, pos: base };
+  }
+  function place(wh, pos, animate, dur) {
+    wh.strip.style.transition = animate && !REDUCED ? 'transform ' + (dur || 600) + 'ms var(--wheel-ease)' : 'none';
+    wh.strip.style.transform = 'translateY(' + (-pos) + 'em)';
+    wh.pos = pos;
+  }
+  // Etter en rulling til en av ytterrundene hopper hjulet stille tilbake til samme tall i midten
+  function settle(wh) {
+    if (wh.pos === wh.value + wh.base) return;
+    place(wh, wh.value + wh.base, false);
+  }
+  function setWheel(wh, v, mode) {
+    if (mode === 'jump') { wh.value = v; place(wh, v + wh.base, false); return; }
+    if (mode === 'spin') {
+      // Åpningssnurr: fra 0 i øverste runde, en hel runde rundt og inn på tallet
+      place(wh, 0, false); void wh.strip.offsetWidth;
+      wh.value = v; place(wh, v + wh.base, true, 1500 + wh.delay);
+      return;
+    }
+    if (v === wh.value) return;
+    var old = wh.value; wh.value = v;
+    // Nedtelling: tallet kommer ovenfra. Går hjulet rundt (0 → 9), rulles det inn i øverste runde.
+    var pos = v < old ? v + wh.base : v;
+    place(wh, pos, true);
+  }
+
+  function build(u, digits) {
+    var bases = u.bases || Array.apply(null, Array(digits)).map(function () { return 10; });
+    var sr = document.createElement('span'); sr.className = 'sr-only';
+    var box = document.createElement('span'); box.className = 'wheels'; box.setAttribute('aria-hidden', 'true');
+    u.wheels = bases.map(function (b) {
+      var wh = makeWheel(b); box.appendChild(wh.el);
+      wh.strip.addEventListener('transitionend', function () { settle(wh); });
+      return wh;
+    });
+    u.wheels.forEach(function (wh, i) { wh.delay = (u.order * 4 + i) * 90; });
+    u.el.textContent = ''; u.el.appendChild(box); u.el.appendChild(sr); u.sr = sr;
+  }
+  function digitsOf(u, v) {
+    var n = u.wheels.length, out = [];
+    for (var i = n - 1; i >= 0; i--) { out[i] = v % 10; v = Math.floor(v / 10); }
+    return out;
+  }
+  function show(vals, mode) {
+    units.forEach(function (u, i) {
+      var v = vals[i];
+      if (u.id === 'days') {
+        var need = Math.max(2, String(v).length);
+        if (u.wheels.length !== need) { build(u, need); if (mode === 'roll') mode = 'jump'; }
+      }
+      u.sr.textContent = v;
+      digitsOf(u, v).forEach(function (d, k) { setWheel(u.wheels[k], d, mode); });
     });
   }
-  function countUp(t) {
-    if (start === null) start = t;
-    var k = Math.min(1, (t - start) / DUR), e = 1 - Math.pow(1 - k, 4), p = parts();
-    show(p.slice(0, 4).map(function (v) { return Math.round(v * e); }), false);
-    if (k < 1) requestAnimationFrame(countUp); else run();
-  }
+
+  units.forEach(function (u, i) { u.order = i; build(u, u.bases ? u.bases.length : Math.max(2, String(parts()[0]).length)); });
+
   function run() {
+    var timer;
     function tick() {
       var p = parts();
-      show(p, true);
+      show(p, 'roll');
       if (p[4] === 0) { label.textContent = 'Vi har sagt ja!'; clearInterval(timer); }
     }
-    var timer = setInterval(tick, 1000);
-    tick();
+    // Synkroniser med hele sekunder, så sifrene skifter samtidig med klokka
+    setTimeout(function () { tick(); timer = setInterval(tick, 1000); }, (target - new Date()) % 1000);
   }
-  if (REDUCED || !('IntersectionObserver' in window)) { run(); return; }
-  show([0, 0, 0, 0], false);
+  if (REDUCED || !('IntersectionObserver' in window)) { show(parts(), 'jump'); run(); return; }
+  show([0, 0, 0, 0], 'jump');
   var io = new IntersectionObserver(function (en) {
-    if (en[0].isIntersecting) { io.disconnect(); requestAnimationFrame(countUp); }
+    if (!en[0].isIntersecting) return;
+    io.disconnect();
+    show(parts(), 'spin');
+    setTimeout(run, 1900);
   }, { threshold: 0.4 });
   io.observe(band);
 })();

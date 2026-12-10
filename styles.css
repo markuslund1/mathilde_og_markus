@@ -64,8 +64,26 @@ em { font-style: italic; }
 .countdown__label { flex: 0 1 260px; font-family: var(--display); font-style: italic; font-size: 28px; line-height: 1.25; }
 .countdown__units { display: flex; flex-wrap: wrap; gap: 16px clamp(24px, 4vw, 56px); }
 .countdown__units div { display: flex; flex-direction: column; }
-.countdown__units span { font-family: var(--display); font-size: clamp(56px, 8vw, 112px); line-height: 1; }
-.countdown__units small { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; }
+.countdown__units > div > span { font-family: var(--display); font-size: clamp(56px, 8vw, 112px); line-height: 1; }
+/* Kodelåshjul: hvert siffer ruller på sin egen trommel; nabotallene skimtes over og under */
+.wheels { display: inline-flex; gap: .06em; --wheel-ease: cubic-bezier(.3, 1.35, .5, 1); }
+.wheel {
+  position: relative; display: block; width: .66em; height: 1.7em; overflow: hidden;
+  border-radius: .08em;
+  background: linear-gradient(to bottom, rgba(30, 18, 12, .55), rgba(30, 18, 12, .08) 32%, rgba(255, 245, 235, .06) 50%, rgba(30, 18, 12, .08) 68%, rgba(30, 18, 12, .55));
+  box-shadow: inset 0 0 0 1px rgba(244, 239, 233, .14), inset 0 .04em .08em rgba(0, 0, 0, .25);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 72%, transparent);
+}
+/* Tynne linjer markerer «vinduet» der tallet leses av */
+.wheel::before, .wheel::after { content: ''; position: absolute; left: 0; right: 0; height: 1px; background: rgba(244, 239, 233, .22); z-index: 1; }
+.wheel::before { top: .33em; }
+.wheel::after { bottom: .33em; }
+.wheel__strip { display: block; padding-top: .35em; will-change: transform; }
+.wheel__cell { display: block; height: 1em; line-height: 1; text-align: center; }
+.countdown__sec .wheel__cell { font-style: italic; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.countdown__units small { margin-top: 6px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; }
 .countdown__sec { font-style: italic; }
 
 /* 2b Velkommen: bilde med rosa felt bak, og kort tekst */
@@ -242,7 +260,7 @@ em { font-style: italic; }
   .about__backdrop { top: 16px; left: 16px; }
   .about__text { font-size: 30px; }
   .countdown__units { gap: 12px 22px; }
-  .countdown__units span { font-size: 48px; }
+  .countdown__units > div > span { font-size: 44px; }
   .timeline { margin-top: 40px; }
   .tl { grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); min-height: 124px; }
   .tl__icon svg { width: 56px; height: 56px; }
