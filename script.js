@@ -110,6 +110,29 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
   }, { passive: true });
 })();
 
+// Kartene lastes i god tid før de rulles inn, og toner inn når de er klare
+(function () {
+  var frames = document.querySelectorAll('iframe[data-src]');
+  function load(f) {
+    if (f.src) return;
+    f.addEventListener('load', function () { f.classList.add('is-loaded'); });
+    f.src = f.getAttribute('data-src');
+  }
+  if (!('IntersectionObserver' in window)) { Array.prototype.forEach.call(frames, load); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      Array.prototype.forEach.call(e.target.querySelectorAll('iframe[data-src]'), load);
+    });
+  }, { rootMargin: '1200px 0px' });
+  var watched = [];
+  Array.prototype.forEach.call(frames, function (f) {
+    var area = f.closest('section') || f.parentElement;
+    if (watched.indexOf(area) < 0) { watched.push(area); io.observe(area); }
+  });
+})();
+
 // Burgermenyen i toppfeltet, som alltid er synlig
 (function () {
   var bar = document.getElementById('topbar'), btn = bar.querySelector('.burger');
