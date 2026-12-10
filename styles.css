@@ -153,6 +153,16 @@ em { font-style: italic; }
 .wx__windbox { display: inline-flex; align-items: center; gap: 6px; }
 .wx__src a { color: inherit; font-size: 14px; }
 
+/* Kjøretid fra der gjesten er nå */
+.drive { margin-top: 12px; min-height: 28px; color: var(--soft); }
+.drive strong { color: var(--ink); font-weight: 500; }
+.drive__btn {
+  padding: 4px 0; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--toffee); text-underline-offset: 4px;
+}
+.drive__btn:hover { color: var(--toffee-deep); }
+.drive--busy { font-style: italic; }
+
 .wx-rays { animation: wx-spin 18s linear infinite; }
 .wx-cloud { animation: wx-drift 6s ease-in-out infinite alternate; }
 .wx-moon { animation: wx-glow 5s ease-in-out infinite alternate; }
