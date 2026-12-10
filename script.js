@@ -310,13 +310,8 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
 
 // Kjøretid: hvor lenge det tar å kjøre til kirken og bedehuset fra der gjesten er nå.
 // Posisjonen spørres om først når gjesten trykker (eller med en gang, hvis de allerede har sagt ja før).
-// Med en Google-nøkkel beregnes ruten av Google Routes API med trafikken akkurat nå (kø, stengte veier).
-// Uten nøkkel, eller hvis Google svikter, brukes OSRM (OpenStreetMap), som ikke tar hensyn til trafikk.
-// Posisjonen lagres ikke noe sted.
+// Ruten beregnes av OSRM (OpenStreetMap), uten nøkkel; posisjonen lagres ikke noe sted.
 (function () {
-  // Google Maps Platform-nøkkel med kun «Routes API» aktivert, begrenset til nettstedets adresse.
-  // Nøkkelen er synlig for alle som åpner siden, så begrensningene i Google Cloud er det som beskytter den.
-  var GOOGLE_KEY = '';
   var spots = document.querySelectorAll('.drive');
   if (!spots.length || !('geolocation' in navigator)) {
     Array.prototype.forEach.call(spots, function (s) { s.hidden = true; });
@@ -348,36 +343,6 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
     return (k < 10 ? k.toFixed(1).replace('.', ',') : Math.round(k)) + ' km';
   }
 
-  // Google Routes API: kjøretid med trafikken nå. Gir { duration, distance, traffic } eller null (ingen rute).
-  function viaGoogle(from, to) {
-    function point(p) { return { location: { latLng: { latitude: p.lat, longitude: p.lon } } }; }
-    return fetch('https://routes.googleapis.com/directions/v2:computeRoutes', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Goog-Api-Key': GOOGLE_KEY,
-        'X-Goog-FieldMask': 'routes.duration,routes.distanceMeters'
-      },
-      body: JSON.stringify({ origin: point(from), destination: point(to), travelMode: 'DRIVE', routingPreference: 'TRAFFIC_AWARE', languageCode: 'nb' })
-    })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) {
-        var r = j.routes && j.routes[0];
-        return r ? { duration: parseInt(r.duration, 10), distance: r.distanceMeters, traffic: true } : null;
-      });
-  }
-
-  // OSRM (OpenStreetMap): reserve uten nøkkel, uten trafikk.
-  function viaOsrm(from, to) {
-    return fetch('https://router.project-osrm.org/route/v1/driving/' + from.lon.toFixed(5) + ',' + from.lat.toFixed(5) + ';' +
-        to.lon + ',' + to.lat + '?overview=false')
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        var r = j.code === 'Ok' && j.routes && j.routes[0];
-        return r ? { duration: r.duration, distance: r.distance, traffic: false } : null;
-      });
-  }
-
   function retry(spot, text) {
     spot.classList.remove('drive--busy');
     spot.innerHTML = text + ' <button type="button" class="drive__btn">Prøv igjen</button>';
@@ -391,24 +356,22 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
     here()
       .then(function (pos) {
         spot.textContent = 'Regner ut kjøretiden …';
-        var from = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-        var to = { lat: +lat, lon: +lon };
-        var google = GOOGLE_KEY ? viaGoogle(from, to) : Promise.reject();
-        return google
-          .catch(function () { return viaOsrm(from, to); })
-          .then(function (route) {
+        var from = pos.coords.longitude.toFixed(5) + ',' + pos.coords.latitude.toFixed(5);
+        return fetch('https://router.project-osrm.org/route/v1/driving/' + from + ';' + lon + ',' + lat + '?overview=false')
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
             spot.classList.remove('drive--busy');
-            if (!route) {
+            if (j.code !== 'Ok' || !j.routes || !j.routes.length) {
               spot.textContent = 'Vi fant ingen kjørerute til ' + name + ' fra der du er nå.';
               return;
             }
+            var route = j.routes[0];
             if (route.duration < 120) {
               spot.innerHTML = 'Du er nesten fremme ved ' + name + '!';
               return;
             }
             spot.innerHTML = 'Det vil ta <strong class="num">' + duration(route.duration) + '</strong> å kjøre til ' + name +
-              ' fra din posisjon <span class="num">(' + km(route.distance) + ')</span>' +
-              (route.traffic ? ', med trafikken akkurat nå.' : '.');
+              ' fra din posisjon <span class="num">(' + km(route.distance) + ')</span>.';
           }, function () {
             retry(spot, 'Vi klarte ikke å regne ut kjøretiden akkurat nå.');
           });
