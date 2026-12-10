@@ -32,7 +32,7 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
   }
   function place(wh, pos, animate, dur) {
     wh.strip.style.transition = animate && !REDUCED ? 'transform ' + (dur || 600) + 'ms var(--wheel-ease)' : 'none';
-    wh.strip.style.transform = 'translateY(' + (-pos) + 'em)';
+    wh.strip.style.transform = 'translateY(' + (-pos * 1.4) + 'em)'; // 1.4em per siffer: 1em tall + luft (se .wheel__cell)
     wh.pos = pos;
   }
   // Etter en rulling til en av ytterrundene hopper hjulet stille tilbake til samme tall i midten
