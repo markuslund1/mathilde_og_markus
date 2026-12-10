@@ -25,10 +25,10 @@
   <button class="burger" type="button" aria-expanded="false" aria-controls="meny" aria-label="Åpne meny"><span></span><span></span><span></span></button>
   <nav class="topbar__menu" id="meny" aria-label="Meny">
     <a href="#velkommen">Velkommen</a>
+    <a href="#svar">Svar</a>
     <a href="#program">Program</a>
     <a href="#steder">Steder</a>
     <a href="#gaver">Gaver</a>
-    <a href="#svar">Svar</a>
   </nav>
 </div>
 
@@ -73,7 +73,36 @@
   </div>
 </section>
 
-<!-- 3 Program: loddrett tidslinje som i invitasjonen -->
+<!-- 3 Svar og kontakt -->
+<section id="svar" class="band band--petal rsvp-band">
+  <div class="wrap rsvp__row">
+    <div class="rsvp__intro">
+      <h2 class="rsvp__title" data-reveal="blur">Svar utbes innen 1. april</h2>
+      <p class="rsvp__lead" data-reveal="up" style="--d:.15s">Ring eller send sms til en av oss.</p>
+    </div>
+    <div class="rsvp">
+      <div class="rsvp__person" data-reveal="up" style="--d:.25s">
+        <p class="rsvp__name">Mathilde</p>
+        <a class="rsvp__phone num" href="tel:+4745803150">458 03 150</a>
+        <a class="rsvp__sms" href="sms:+4745803150">Send sms</a>
+      </div>
+      <div class="rsvp__person" data-reveal="up" style="--d:.4s">
+        <p class="rsvp__name">Markus</p>
+        <a class="rsvp__phone num" href="tel:+4794788538">947 88 538</a>
+        <a class="rsvp__sms" href="sms:+4794788538">Send sms</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap rsvp__row toast" data-reveal="fade" style="--d:.2s">
+    <p class="rsvp__intro">Tale eller innslag? Kontakt toastmasterne:</p>
+    <div class="toast__list">
+      <p>Synne Backe <a class="num" href="tel:+4798876885">988 76 885</a></p>
+      <p>Maren Ryder Lislevand <a class="num" href="tel:+4797473518">974 73 518</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 Program: loddrett tidslinje som i invitasjonen -->
 <section id="program" class="band band--bone">
   <div class="wrap">
     <h2 class="center" data-reveal="blur">Lørdag 19. juni</h2>
@@ -108,7 +137,7 @@
   </div>
 </section>
 
-<!-- 4 Steder, med været som en liten detalj -->
+<!-- 5 Steder, med været som en liten detalj -->
 <section id="steder" class="places">
   <article class="place place--petal" data-reveal="wipe-left">
     <div class="place__top">
@@ -136,7 +165,7 @@
   </article>
 </section>
 
-<!-- 5 Gaveønsker -->
+<!-- 6 Gaveønsker -->
 <section id="gaver" class="band band--parchment">
   <div class="wrap gifts">
     <div class="gifts__text" data-reveal="left">
@@ -150,33 +179,30 @@
   </div>
 </section>
 
-<!-- 6 Svar og kontakt -->
-<section id="svar" class="band band--toffee">
-  <div class="wrap">
-    <h2 class="rsvp__title" data-reveal="blur">Svar innen 1. april</h2>
-    <p class="rsvp__lead" data-reveal="up" style="--d:.15s">Ring eller send sms til en av oss.</p>
-    <div class="rsvp">
-      <div class="rsvp__person" data-reveal="up" style="--d:.25s">
-        <p class="rsvp__name">Mathilde</p>
-        <a class="rsvp__phone num" href="tel:+4745803150">458 03 150</a>
-        <a class="rsvp__sms" href="sms:+4745803150">Send sms</a>
-      </div>
-      <div class="rsvp__person" data-reveal="up" style="--d:.4s">
-        <p class="rsvp__name">Markus</p>
-        <a class="rsvp__phone num" href="tel:+4794788538">947 88 538</a>
-        <a class="rsvp__sms" href="sms:+4794788538">Send sms</a>
-      </div>
-    </div>
-    <div class="toast" data-reveal="fade" style="--d:.2s">
-      <span>Tale eller innslag? Kontakt toastmasterne:</span>
-      <span>Synne Backe <a class="num" href="tel:+4798876885">988 76 885</a></span>
-      <span>Maren Ryder Lislevand <a class="num" href="tel:+4797473518">974 73 518</a></span>
-    </div>
-    <p class="footer" data-reveal="up">Mathilde <em>&amp;</em> Markus · <span class="num">19.06.2027</span></p>
-  </div>
-</section>
-
 </main>
+
+<!-- 7 Bunn -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__ring" data-reveal="zoom">
+      <div class="site-footer__photo">
+        <img src="bilder/bunn.jpg" alt="Mathilde og Markus smiler til kameraet" width="600" height="600" loading="lazy">
+      </div>
+    </div>
+    <p class="site-footer__names" data-reveal="lines"><span class="line"><span style="--d:.15s">Mathilde <em>&amp;</em></span></span><span class="line"><span style="--d:.3s">Markus</span></span></p>
+    <p class="site-footer__date num" data-reveal="up" style="--d:.5s">19 · 06 · 2027</p>
+    <p class="site-footer__places" data-reveal="up" style="--d:.6s">Flosta kirke · Høvåg bedehus</p>
+  </div>
+  <div class="site-footer__bar" data-reveal="fade" style="--d:.3s">
+    <nav class="site-footer__nav" aria-label="Bunnmeny">
+      <a href="#svar">Svar</a>
+      <a href="#program">Program</a>
+      <a href="#steder">Steder</a>
+      <a href="#gaver">Gaver</a>
+    </nav>
+    <a href="#velkommen">Til toppen ↑</a>
+  </div>
+</footer>
 
 <script src="script.js"></script>
 </body>
