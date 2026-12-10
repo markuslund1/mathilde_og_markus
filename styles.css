@@ -85,8 +85,7 @@ em { font-style: italic; }
 /* Boksen ruller opp til midten av bildet, blir stående der, og programmet ruller over den */
 .photo-break__over { position: relative; z-index: 1; padding: 0 var(--pad-x) 48px; display: flex; justify-content: center; }
 .photo-break__box { width: 100%; max-width: 520px; background: var(--parchment); padding: clamp(32px, 5vw, 56px) clamp(28px, 5vw, 64px); text-align: center; }
-.photo-break__kicker { font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
-.photo-break__title { margin-top: 12px; font-size: clamp(56px, 7vw, 96px); letter-spacing: -.02em; }
+.photo-break__title { font-size: clamp(56px, 7vw, 96px); letter-spacing: -.02em; }
 .program-panel { position: relative; z-index: 2; width: calc(100% - 2 * var(--pad-x)); max-width: 1000px; margin: 0 auto; }
 .photo-break__tail { height: 30vh; }
 
