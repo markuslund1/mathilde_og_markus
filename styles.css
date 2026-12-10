@@ -68,6 +68,15 @@ em { font-style: italic; }
 .countdown__units small { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; }
 .countdown__sec { font-style: italic; }
 
+/* 2b Velkommen: bilde med rosa felt bak, og kort tekst */
+.about { padding-top: 112px; padding-bottom: 112px; }
+.about__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 48px 88px; }
+.about__media { flex: 1 1 400px; min-width: 0; position: relative; padding: 0 24px 24px 0; }
+.about__backdrop { position: absolute; top: 24px; left: 24px; right: 0; bottom: 0; background: var(--petal); }
+.about__photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--bone); }
+.about__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.about__text { flex: 1 1 400px; min-width: 0; font-family: var(--display); font-size: clamp(32px, 3.4vw, 44px); line-height: 1.2; }
+
 /* 3 Program: loddrett tidslinje med strek i midten, som i invitasjonen */
 .center { text-align: center; }
 .timeline { list-style: none; margin: 64px auto 0; padding: 0; max-width: 760px; position: relative; }
@@ -184,6 +193,10 @@ em { font-style: italic; }
   .hero__photo { height: auto; min-height: 0; aspect-ratio: 4 / 5; }
   .hero__card { margin-top: -96px; }
   .countdown { padding-top: 48px; padding-bottom: 48px; }
+  .about { padding-top: 64px; padding-bottom: 64px; }
+  .about__media { padding: 0 16px 16px 0; }
+  .about__backdrop { top: 16px; left: 16px; }
+  .about__text { font-size: 30px; }
   .countdown__units { gap: 12px 22px; }
   .countdown__units span { font-size: 48px; }
   .timeline { margin-top: 40px; }
