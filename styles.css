@@ -82,11 +82,13 @@ em { font-style: italic; }
 .photo-break__sticky { position: sticky; top: 64px; height: calc(100vh - 64px); height: calc(100svh - 64px); overflow: hidden; }
 .photo-break__photo { position: absolute; inset: 0; overflow: hidden; background: var(--bone); }
 .photo-break__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
-.photo-break__over { position: relative; z-index: 1; margin-top: -8vh; padding: 0 var(--pad-x) clamp(48px, 8vh, 96px); display: flex; justify-content: center; }
+/* Boksen ruller opp til midten av bildet, blir stående der, og programmet ruller over den */
+.photo-break__over { position: relative; z-index: 1; height: 110vh; padding: 0 var(--pad-x); display: flex; justify-content: center; align-items: flex-start; }
+.photo-break__box { position: sticky; top: calc(32px + 50vh - 120px); top: calc(32px + 50svh - 120px); }
 .photo-break__box { width: 100%; max-width: 520px; background: var(--parchment); padding: clamp(32px, 5vw, 56px) clamp(28px, 5vw, 64px); text-align: center; }
 .photo-break__kicker { font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
 .photo-break__title { margin-top: 12px; font-size: clamp(56px, 7vw, 96px); letter-spacing: -.02em; }
-.program-panel { position: relative; z-index: 1; width: calc(100% - 2 * var(--pad-x)); max-width: 1000px; margin: 0 auto; }
+.program-panel { position: relative; z-index: 2; width: calc(100% - 2 * var(--pad-x)); max-width: 1000px; margin: 0 auto; }
 .photo-break__tail { height: 30vh; }
 
 /* 3 Program: loddrett tidslinje med strek i midten, som i invitasjonen */
@@ -257,6 +259,9 @@ em { font-style: italic; }
   .rsvp__row { gap: 28px; }
   .rsvp { gap: 28px; }
   .toasters { padding-top: 48px; padding-bottom: 48px; }
+  .photo-break__over { padding: 0 12px; }
+  .photo-break__box { top: calc(32px + 50vh - 78px); top: calc(32px + 50svh - 78px); }
+  .program-panel { width: calc(100% - 24px); padding-left: 16px; padding-right: 16px; }
     .toasters__list li { column-gap: 12px; }
   .toasters__name { font-size: 20px; }
   .toasters__dots { min-width: 12px; }
