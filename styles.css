@@ -217,19 +217,15 @@ em { font-style: italic; }
 .toasters__dots { flex: 1 1 40px; min-width: 40px; border-bottom: 1px dotted #6B6A55; transform: translateY(-6px); }
 .toasters__list a { display: inline-flex; align-items: center; min-height: 44px; font-size: 20px; font-weight: 500; }
 
-/* 4b Transport: tekst til venstre og fakta med prikkelinjer til høyre */
+/* 4b Transport */
 .transport { padding-top: 72px; padding-bottom: 72px; }
-.transport__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 72px; }
-.transport__intro { flex: 1 1 420px; min-width: 0; display: flex; align-items: flex-start; gap: 20px; }
+.transport__inner { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 72px; }
+.transport__head { flex: 0 0 auto; display: flex; align-items: center; gap: 20px; }
+.transport__body { flex: 1 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px 48px; }
 .transport__icon { flex: none; display: block; color: var(--ink-soft); }
 .transport__icon svg { display: block; width: 52px; height: 52px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-.transport__title { font-size: clamp(30px, 3vw, 40px); line-height: 1.1; }
-.transport__text { margin-top: 12px; max-width: 46ch; color: var(--ink-soft); }
-.transport__list { flex: 1 1 400px; min-width: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-toffee); }
-.transport__list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--line-toffee); }
-.transport__label { font-family: var(--display); font-size: clamp(22px, 2.4vw, 26px); line-height: 1.2; }
-.transport__dots { flex: 1 1 40px; min-width: 40px; border-bottom: 1px dotted var(--toffee); transform: translateY(-6px); }
-.transport__value { font-weight: 500; }
+.transport__title { font-size: clamp(42px, 5vw, 64px); }
+.transport__text { max-width: 46ch; color: var(--ink-soft); }
 
 /* 7 Bunn */
 .site-footer { background: var(--toffee-deep); color: var(--parchment); padding: 112px var(--pad-x) 40px; }
@@ -284,9 +280,6 @@ em { font-style: italic; }
   .toasters__dots { min-width: 12px; }
   .toasters__list a { font-size: 18px; }
   .transport { padding-top: 56px; padding-bottom: 56px; }
-  .transport__list li { column-gap: 12px; }
-  .transport__label { font-size: 20px; }
-  .transport__dots { min-width: 12px; }
   .site-footer { padding-top: 80px; }
   .site-footer__photo { width: 160px; height: 160px; }
 }
@@ -295,10 +288,6 @@ em { font-style: italic; }
   .toasters__list li { display: block; padding: 12px 0 4px; }
   .toasters__dots { display: none; }
   .toasters__list a { display: flex; min-height: 40px; }
-  .transport__intro { flex-direction: column; gap: 12px; }
-  .transport__list li { display: block; padding: 12px 0; }
-  .transport__dots { display: none; }
-  .transport__value { display: block; }
 }
 
 /* Fast toppfelt med burgermeny */
