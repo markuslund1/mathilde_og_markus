@@ -150,7 +150,9 @@ em { font-style: italic; }
 .wx__text { display: inline-flex; align-items: baseline; gap: 8px; }
 .wx__temp { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--ink); }
 .wx__windbox { display: inline-flex; align-items: center; gap: 6px; }
-.wx__src a { color: inherit; font-size: 15px; }
+.wx__link { display: inherit; flex-wrap: inherit; align-items: inherit; gap: inherit; color: inherit; text-decoration: none; min-width: 0; }
+.wx__link:hover .wx__src { color: var(--ink); }
+.wx__src { font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Kjøretid fra der gjesten er nå */
 .drive { margin-top: 12px; min-height: 28px; color: var(--soft); }
@@ -290,8 +292,7 @@ em { font-style: italic; }
   .wx__temp { font-size: 34px; }
   .wx__text { flex: 0 1 auto; min-width: 0; gap: 6px; }
   .wx__windbox { flex: none; gap: 4px; }
-  .wx__src { flex: none; }
-  .wx__src a { font-size: 14px; }
+  .wx__src { flex: none; font-size: 14px; }
   .toasters__list li { display: block; padding: 12px 0 4px; }
   .toasters__dots { display: none; }
   .toasters__list a { display: flex; min-height: 40px; }

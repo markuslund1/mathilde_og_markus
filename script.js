@@ -204,7 +204,8 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
     fest: { at: '15:00', from: '14:00', to: '19:00' }    // kl. 17
   };
   var fmtHour = new Intl.DateTimeFormat('nb-NO', { hour: '2-digit', timeZone: 'Europe/Oslo' });
-  var YR = '<a href="https://www.yr.no/nb" target="_blank" rel="noopener">Yr</a>';
+  // Lenke til varselet for akkurat dette punktet på Yr (åpner Yr-appen hvis den er installert)
+  function yrUrl(lat, lon) { return 'https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/' + lat + ',' + lon; }
 
   function next(e) { return e.data.next_1_hours || e.data.next_6_hours || null; }
   function pick(series, slot) {
@@ -296,12 +297,14 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
           when = 'i dag';
         }
         var det = e.data.instant.details, code = next(e).summary.symbol_code, today = when === 'i dag';
-        spot.innerHTML = icon(code) +
+        var place = spot.closest('.place').querySelector('h3').textContent;
+        spot.innerHTML = '<a class="wx__link" href="' + yrUrl(lat, lon) + '" target="_blank" rel="noopener">' + icon(code) +
           '<span class="wx__text"><span class="wx__temp num">' + deg(det.air_temperature) + '</span> ' +
           (today ? 'i dag, ' : '') + describe(code.split('_')[0]).toLowerCase() + (today ? '' : ' ' + when) + '</span>' +
           '<span class="wx__windbox">' + wind(det.wind_speed) + '<span class="num">' + Math.round(det.wind_speed) + ' m/s</span></span>' +
-          '<span class="wx__src">' + YR + '</span>';
-        spot.title = when === 'i dag' ? 'Været nå. Varselet for 19. juni kommer omtrent ti dager før.' : 'Varsel for bryllupsdagen';
+          '<span class="wx__src">Yr</span></a>';
+        spot.firstChild.title = (today ? 'Været nå. Varselet for 19. juni kommer omtrent ti dager før. ' : 'Varsel for bryllupsdagen. ') +
+          'Trykk for å se været ved ' + place + ' på Yr.';
         spot.hidden = false;
       })
       .catch(function () { /* uten vær er siden like fin */ });
