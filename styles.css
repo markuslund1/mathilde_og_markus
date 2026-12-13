@@ -46,7 +46,7 @@ em { font-style: italic; }
 
 /* 1 Hero: bilde i full bredde, med et lyst kort som ligger delvis over */
 .hero { position: relative; background: var(--ash); padding-bottom: 64px; }
-.hero__photo { position: relative; height: min(calc(100vh - 64px), 860px); min-height: 520px; overflow: hidden; background: var(--bone); }
+.hero__photo { position: relative; height: min(calc(100vh - 64px), 860px); height: min(calc(100svh - 64px), 860px); min-height: 520px; overflow: hidden; background: var(--bone); }
 .hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; }
 @media (min-width: 2400px) { .hero__photo img { object-position: 50% 50%; } }
 .hero__card {
@@ -93,7 +93,7 @@ em { font-style: italic; }
 .photo-break__box { width: 100%; max-width: 520px; background: var(--parchment); padding: clamp(32px, 5vw, 56px) clamp(28px, 5vw, 64px); text-align: center; }
 .photo-break__title { font-size: clamp(56px, 7vw, 96px); letter-spacing: -.02em; }
 .program-panel { position: relative; z-index: 2; width: calc(100% - 2 * var(--pad-x)); max-width: 1000px; margin: 0 auto; }
-.photo-break__tail { height: 30vh; }
+.photo-break__tail { height: 30vh; height: 30svh; }
 
 /* 3 Program: loddrett tidslinje med strek i midten, som i invitasjonen */
 .center { text-align: center; }
@@ -151,7 +151,7 @@ em { font-style: italic; }
 .wx__text { display: inline-flex; align-items: baseline; gap: 8px; }
 .wx__temp { font-family: var(--display); font-size: 30px; line-height: 1; color: var(--ink); }
 .wx__windbox { display: inline-flex; align-items: center; gap: 6px; }
-.wx__src a { color: inherit; font-size: 14px; }
+.wx__src a { color: inherit; font-size: 14px; display: inline-block; padding: 12px 8px; margin: -12px -8px; }
 
 .wx-rays { animation: wx-spin 18s linear infinite; }
 .wx-cloud { animation: wx-drift 6s ease-in-out infinite alternate; }
@@ -315,7 +315,8 @@ html { scroll-padding-top: 64px; }
 
 /* Animasjoner når innholdet scrolles inn */
 :root { --ease: cubic-bezier(.16, 1, .3, 1); }
-body { overflow-x: clip; }
+html { overflow-x: hidden; }
+body, main, .site-footer { overflow-x: clip; }
 .js [data-reveal] {
   opacity: 0;
   transition: opacity .9s var(--ease), transform 1.1s var(--ease), filter 1s var(--ease), clip-path 1.3s var(--ease);
@@ -351,4 +352,12 @@ body { overflow-x: clip; }
   .js [data-reveal="photo"] img { transform: none; }
   .tl__dot { transform: scale(1); }
   .tick, .wx svg * { animation: none !important; }
+}
+
+.gifts__account { white-space: nowrap; }
+
+/* Mobil: lettere animasjoner for jevnere rulling på telefon */
+@media (max-width: 760px) {
+  .js [data-reveal="blur"] { filter: blur(4px); }
+  .js [data-reveal="photo"].is-in img { transform: scale(1.04); }
 }
