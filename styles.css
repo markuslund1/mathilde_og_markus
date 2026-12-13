@@ -130,28 +130,39 @@ em { font-style: italic; }
 .place__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; }
 .place__meta { font-size: 14px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
 .place h3 { margin: 24px 0; }
-.place__text { max-width: 40ch; }
-.place__address { margin-top: 16px; color: var(--soft); font-style: italic; }
-.map { position: relative; overflow: hidden; width: 100%; height: 240px; margin: 32px 0; background: rgba(51, 38, 31, .07); }
+.place__address { color: var(--soft); font-style: italic; }
+.map { position: relative; overflow: hidden; width: 100%; height: 190px; margin: 24px 0; background: rgba(51, 38, 31, .07); }
 .map__frame {
   position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: sepia(.3) saturate(.75);
 }
 .btn {
-  align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px;
+  align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; font-size: 15px;
   background: var(--ink); color: var(--parchment); text-decoration: none; font-weight: 500;
   transition: background-color .2s;
 }
 .btn:hover { background: var(--toffee-deep); }
 
 /* Været: en levende linje ved hvert sted */
-.wx { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 16px; color: var(--soft); }
+.wx { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; font-size: 18px; color: var(--soft); }
 .wx svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-.wx__icon { width: 52px; height: 52px; flex: none; stroke-width: 2.6; color: var(--ink); }
-.wx__wind { width: 34px; height: 34px; flex: none; stroke-width: 3; }
+.wx__icon { width: 72px; height: 72px; flex: none; stroke-width: 2.6; color: var(--ink); }
+.wx__wind { width: 42px; height: 42px; flex: none; stroke-width: 3; }
 .wx__text { display: inline-flex; align-items: baseline; gap: 8px; }
-.wx__temp { font-family: var(--display); font-size: 30px; line-height: 1; color: var(--ink); }
+.wx__temp { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--ink); }
 .wx__windbox { display: inline-flex; align-items: center; gap: 6px; }
-.wx__src a { color: inherit; font-size: 14px; display: inline-block; padding: 12px 8px; margin: -12px -8px; }
+.wx__link { display: inherit; flex-wrap: inherit; align-items: inherit; gap: inherit; color: inherit; text-decoration: none; min-width: 0; }
+.wx__link:hover .wx__src { color: var(--ink); }
+.wx__src { font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Kjøretid fra der gjesten er nå */
+.drive { margin-top: 12px; min-height: 28px; color: var(--soft); }
+.drive strong { color: var(--ink); font-weight: 500; }
+.drive__btn {
+  padding: 4px 0; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--toffee); text-underline-offset: 4px;
+}
+.drive__btn:hover { color: var(--toffee-deep); }
+.drive--busy { font-style: italic; }
 
 .wx-rays { animation: wx-spin 18s linear infinite; }
 .wx-cloud { animation: wx-drift 6s ease-in-out infinite alternate; }
@@ -268,7 +279,7 @@ em { font-style: italic; }
   .timeline__track { top: 62px; bottom: 62px; }
   .topbar { padding-left: 20px; }
   .place { padding: 56px 20px; }
-  .map { height: 200px; margin: 24px 0; }
+  .map { height: 160px; margin: 20px 0; }
   .btn { align-self: stretch; justify-content: center; }
   .rsvp__row { gap: 28px; }
   .rsvp { gap: 28px; }
@@ -285,6 +296,14 @@ em { font-style: italic; }
 }
 
 @media (max-width: 480px) {
+  /* Hele værlinjen, også «Yr», på én rad; beskrivelsen kan bryte over to linjer */
+  .place .wx { flex-wrap: nowrap; gap: 10px; font-size: 15px; }
+  .wx__icon { width: 52px; height: 52px; }
+  .wx__wind { width: 30px; height: 30px; }
+  .wx__temp { font-size: 34px; }
+  .wx__text { flex: 0 1 auto; min-width: 0; gap: 6px; }
+  .wx__windbox { flex: none; gap: 4px; }
+  .wx__src { flex: none; font-size: 14px; }
   .toasters__list li { display: block; padding: 12px 0 4px; }
   .toasters__dots { display: none; }
   .toasters__list a { display: flex; min-height: 40px; }

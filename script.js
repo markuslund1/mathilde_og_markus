@@ -204,7 +204,8 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
     fest: { at: '15:00', from: '14:00', to: '19:00' }    // kl. 17
   };
   var fmtHour = new Intl.DateTimeFormat('nb-NO', { hour: '2-digit', timeZone: 'Europe/Oslo' });
-  var YR = '<a href="https://www.yr.no/nb" target="_blank" rel="noopener">Yr</a>';
+  // Lenke til stedets side på Yr, med Yr sin egen stedskode fra data-yr (åpner Yr-appen hvis den er installert)
+  function yrUrl(spot) { return 'https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/' + spot.getAttribute('data-yr'); }
 
   function next(e) { return e.data.next_1_hours || e.data.next_6_hours || null; }
   function pick(series, slot) {
@@ -296,14 +297,107 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
           when = 'i dag';
         }
         var det = e.data.instant.details, code = next(e).summary.symbol_code, today = when === 'i dag';
-        spot.innerHTML = icon(code) +
+        var place = spot.closest('.place').querySelector('h3').textContent;
+        spot.innerHTML = '<a class="wx__link" href="' + yrUrl(spot) + '" target="_blank" rel="noopener">' + icon(code) +
           '<span class="wx__text"><span class="wx__temp num">' + deg(det.air_temperature) + '</span> ' +
           (today ? 'i dag, ' : '') + describe(code.split('_')[0]).toLowerCase() + (today ? '' : ' ' + when) + '</span>' +
           '<span class="wx__windbox">' + wind(det.wind_speed) + '<span class="num">' + Math.round(det.wind_speed) + ' m/s</span></span>' +
-          '<span class="wx__src">' + YR + '</span>';
-        spot.title = when === 'i dag' ? 'Været nå. Varselet for 19. juni kommer omtrent ti dager før.' : 'Varsel for bryllupsdagen';
+          '<span class="wx__src">Yr</span></a>';
+        spot.firstChild.title = (today ? 'Været nå. Varselet for 19. juni kommer omtrent ti dager før. ' : 'Varsel for bryllupsdagen. ') +
+          'Trykk for å se været ved ' + place + ' på Yr.';
         spot.hidden = false;
       })
       .catch(function () { /* uten vær er siden like fin */ });
   });
+})();
+
+// Kjøretid: hvor lenge det tar å kjøre til kirken og bedehuset fra der gjesten er nå.
+// Posisjonen spørres om først når gjesten trykker (eller med en gang, hvis de allerede har sagt ja før).
+// Ruten beregnes av OSRM (OpenStreetMap), uten nøkkel; posisjonen lagres ikke noe sted.
+(function () {
+  var spots = document.querySelectorAll('.drive');
+  if (!spots.length || !('geolocation' in navigator)) {
+    Array.prototype.forEach.call(spots, function (s) { s.hidden = true; });
+    return;
+  }
+  var position = null; // ett felles løfte, så begge stedene bruker samme posisjon
+
+  function here() {
+    if (!position) {
+      position = new Promise(function (resolve, reject) {
+        navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+      });
+      position.catch(function () { position = null; }); // la gjesten prøve igjen
+    }
+    return position;
+  }
+
+  function duration(sec) {
+    var min = Math.round(sec / 60);
+    if (min >= 30) min = Math.round(min / 5) * 5;
+    var h = Math.floor(min / 60), m = min % 60, parts = [];
+    if (h) parts.push(h + (h === 1 ? ' time' : ' timer'));
+    if (m) parts.push(m + (m === 1 ? ' minutt' : ' minutter'));
+    return 'ca. ' + parts.join(' og ');
+  }
+
+  function km(m) {
+    var k = m / 1000;
+    return (k < 10 ? k.toFixed(1).replace('.', ',') : Math.round(k)) + ' km';
+  }
+
+  function retry(spot, text) {
+    spot.classList.remove('drive--busy');
+    spot.innerHTML = text + ' <button type="button" class="drive__btn">Prøv igjen</button>';
+  }
+
+  function run(spot) {
+    var name = spot.getAttribute('data-name');
+    var lat = spot.getAttribute('data-lat'), lon = spot.getAttribute('data-lon');
+    spot.classList.add('drive--busy');
+    spot.textContent = 'Finner ut hvor du er …';
+    here()
+      .then(function (pos) {
+        spot.textContent = 'Regner ut kjøretiden …';
+        var from = pos.coords.longitude.toFixed(5) + ',' + pos.coords.latitude.toFixed(5);
+        return fetch('https://router.project-osrm.org/route/v1/driving/' + from + ';' + lon + ',' + lat + '?overview=false')
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            spot.classList.remove('drive--busy');
+            if (j.code !== 'Ok' || !j.routes || !j.routes.length) {
+              spot.textContent = 'Vi fant ingen kjørerute til ' + name + ' fra der du er nå.';
+              return;
+            }
+            var route = j.routes[0];
+            if (route.duration < 120) {
+              spot.innerHTML = 'Du er nesten fremme ved ' + name + '!';
+              return;
+            }
+            spot.innerHTML = 'Det vil ta <strong class="num">' + duration(route.duration) + '</strong> å kjøre til ' + name +
+              ' fra din posisjon <span class="num">(' + km(route.distance) + ')</span>.';
+          }, function () {
+            retry(spot, 'Vi klarte ikke å regne ut kjøretiden akkurat nå.');
+          });
+      }, function (err) {
+        retry(spot, err && err.code === 1
+          ? 'Du må gi siden lov til å se posisjonen din for å få kjøretiden.'
+          : 'Vi fant ikke posisjonen din.');
+      });
+  }
+
+  function runAll() { Array.prototype.forEach.call(spots, run); }
+
+  // Ett trykk regner ut kjøretiden til begge stedene
+  Array.prototype.forEach.call(spots, function (spot) {
+    spot.addEventListener('click', function (e) {
+      if (e.target.closest('.drive__btn')) runAll();
+    });
+  });
+
+  // Har gjesten allerede gitt tillatelse før, vis kjøretiden med en gang
+  if (navigator.permissions && navigator.permissions.query) {
+    navigator.permissions.query({ name: 'geolocation' }).then(function (p) {
+      if (p.state === 'granted') runAll();
+    }, function () {});
+  }
 })();
