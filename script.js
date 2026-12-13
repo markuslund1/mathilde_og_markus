@@ -204,8 +204,8 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
     fest: { at: '15:00', from: '14:00', to: '19:00' }    // kl. 17
   };
   var fmtHour = new Intl.DateTimeFormat('nb-NO', { hour: '2-digit', timeZone: 'Europe/Oslo' });
-  // Lenke til varselet for akkurat dette punktet på Yr (åpner Yr-appen hvis den er installert)
-  function yrUrl(lat, lon) { return 'https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/' + lat + ',' + lon; }
+  // Lenke til stedets side på Yr, med Yr sin egen stedskode fra data-yr (åpner Yr-appen hvis den er installert)
+  function yrUrl(spot) { return 'https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/' + spot.getAttribute('data-yr'); }
 
   function next(e) { return e.data.next_1_hours || e.data.next_6_hours || null; }
   function pick(series, slot) {
@@ -298,7 +298,7 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
         }
         var det = e.data.instant.details, code = next(e).summary.symbol_code, today = when === 'i dag';
         var place = spot.closest('.place').querySelector('h3').textContent;
-        spot.innerHTML = '<a class="wx__link" href="' + yrUrl(lat, lon) + '" target="_blank" rel="noopener">' + icon(code) +
+        spot.innerHTML = '<a class="wx__link" href="' + yrUrl(spot) + '" target="_blank" rel="noopener">' + icon(code) +
           '<span class="wx__text"><span class="wx__temp num">' + deg(det.air_temperature) + '</span> ' +
           (today ? 'i dag, ' : '') + describe(code.split('_')[0]).toLowerCase() + (today ? '' : ' ' + when) + '</span>' +
           '<span class="wx__windbox">' + wind(det.wind_speed) + '<span class="num">' + Math.round(det.wind_speed) + ' m/s</span></span>' +
