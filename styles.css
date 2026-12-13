@@ -283,6 +283,15 @@ em { font-style: italic; }
 }
 
 @media (max-width: 480px) {
+  /* Hele værlinjen, også «Yr», på én rad; beskrivelsen kan bryte over to linjer */
+  .place .wx { flex-wrap: nowrap; gap: 10px; font-size: 15px; }
+  .wx__icon { width: 52px; height: 52px; }
+  .wx__wind { width: 30px; height: 30px; }
+  .wx__temp { font-size: 34px; }
+  .wx__text { flex: 0 1 auto; min-width: 0; gap: 6px; }
+  .wx__windbox { flex: none; gap: 4px; }
+  .wx__src { flex: none; }
+  .wx__src a { font-size: 14px; }
   .toasters__list li { display: block; padding: 12px 0 4px; }
   .toasters__dots { display: none; }
   .toasters__list a { display: flex; min-height: 40px; }
