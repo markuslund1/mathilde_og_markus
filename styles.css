@@ -361,3 +361,11 @@ body, main, .site-footer { overflow-x: clip; }
   .js [data-reveal="blur"] { filter: blur(4px); }
   .js [data-reveal="photo"].is-in img { transform: scale(1.04); }
 }
+
+/* Mobil: bildet bak programmet ligger fast på skjermen og vises gjennom delen
+   som et vindu. «sticky» hakker i Safari på iPhone når man ruller. */
+@media (max-width: 760px) {
+  .photo-break { clip-path: inset(0 0 0 0); }
+  .photo-break__sticky { position: relative; top: auto; overflow: visible; }
+  .photo-break__photo { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; transform: translateZ(0); }
+}
