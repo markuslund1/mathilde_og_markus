@@ -161,7 +161,7 @@ var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: r
 // Rolig parallakse på toppbildet
 (function () {
   var photo = document.querySelector('.hero__photo');
-  if (!photo || REDUCED) return;
+  if (!photo || REDUCED || window.matchMedia('(max-width: 760px)').matches) return; // av på mobil: hakker i Safari
   var queued = false;
   window.addEventListener('scroll', function () {
     if (queued) return; queued = true;
